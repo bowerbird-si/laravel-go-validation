@@ -55,11 +55,21 @@ Every ability is listed in [`parity.toml`](https://github.com/bowerbird-si/larav
 
 ## Differences from PHP
 
-None yet. Every deliberate difference is listed here, with its reason.
+- **Typed rules instead of global string registration:** Laravel for Go attaches typed `laravelvalidation` rules via `rule.Field(...)` or `rule.Each(...)` instead of registering global string rules on a shared validator. Use `ByName` when you need dynamic lookup by rule short name.
+- **Typed field inputs:** `laravelvalidation` accepts `string`, `*string`, and named string types (plus typed `iban.IBAN` / `*iban.IBAN` values on `IBAN()`), rejecting numbers, booleans, slices, maps, `json.Number`, and `encoding.TextUnmarshaler` types cleanly instead of coercing arbitrary types to strings.
+- **Strict full-string matching:** Regex-backed rules anchor strictly to the full string without accepting a trailing line feed (`\n`), and `DataURI` validates the full base64 payload after the comma.
+- **Coordinate syntax:** `Longitude` and `LatLng` reject a trailing `)` character.
+- **Domain name input bound:** `DomainName` rejects inputs longer than 4,096 bytes before invoking IDNA conversion.
+- **Escaped language-tag delimiters:** `WithLanguageTagDelimiter` escapes the delimiter literally with `regexp.QuoteMeta`.
+- **IBAN character validation:** `IBAN` rejects non-ASCII-alphanumeric bytes (other than stripped ASCII spaces) instead of coercing them to zero during checksum calculation.
 
 ## Installation and configuration
 
-See the [guide](https://github.com/bowerbird-si/laravel-go-validation/blob/main/docs/index.md).
+```sh
+go get github.com/bowerbird-si/laravel-go-validation
+```
+
+Import `github.com/bowerbird-si/laravel-go-validation` directly for standalone validation without framework dependencies, or import `github.com/bowerbird-si/laravel-go-validation/laravelvalidation` and register `laravelvalidation.New(laravelvalidation.WithLocale("en"))` in `laravel.Options.Packages` for Laravel for Go v0.3.0. See the [guide](https://github.com/bowerbird-si/laravel-go-validation/blob/main/docs/index.md).
 
 ## Compatibility
 
@@ -77,6 +87,7 @@ See the [guide](https://github.com/bowerbird-si/laravel-go-validation/blob/main/
 ## Related packages
 
 - [`laravel-rust-validation`](https://github.com/bowerbird-si/laravel-rust-validation): the Rust version of this package.
+- [`laravel-go-iban`](https://github.com/bowerbird-si/laravel-go-iban) ([docs](https://oss.bowerbird.si/go-iban/)): IBAN registry, BBAN parsing and formatting reused by this module.
 <!-- /kit:related -->
 
 ## Contributing

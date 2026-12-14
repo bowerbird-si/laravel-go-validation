@@ -1,0 +1,73 @@
+tagline = "Go port of intervention/validation: 42 standalone validation rules for Go and Laravel for Go."
+lead = "Validates IBAN, BIC, credit cards, ISBN, EAN, GTIN, VIN, ULID, SemVer, CIDR, domain names, data URIs, colors, coordinates, ISO codes, postal codes, and text casing rules in a framework-free Go core plus a Laravel for Go v0.3.0 adapter with 11 bundled locale catalogs. Verified against 445 PHP-generated fixtures."
+install = "go get github.com/bowerbird-si/laravel-go-validation"
+
+[[feature]]
+title = "42 standalone rules"
+text = "Covers financial codes, product and publishing identifiers, web and network formats, colors, coordinates, ISO codes, postal codes, and text casing."
+
+[[feature]]
+title = "Framework-free Go core"
+text = "Import github.com/bowerbird-si/laravel-go-validation directly in any Go service or CLI with zero go.laravel.com imports."
+
+[[feature]]
+title = "Laravel for Go adapter"
+text = "Attach typed laravelvalidation rules to form structs with rule.Field, rule.Each, and cross-field PostalCodeReference."
+
+[[feature]]
+title = "11 bundled locale catalogs"
+text = "Ships upstream error templates in ar, bn, de, en, es, fa, fi, fr, id, nl, and uk with automatic English fallback and per-rule overrides."
+
+[[feature]]
+title = "Reuses laravel-go-iban"
+text = "Delegates SWIFT IBAN country lengths and mod-97 checksum verification to github.com/bowerbird-si/laravel-go-iban and accepts typed iban.IBAN fields."
+
+[[feature]]
+title = "Hardened and fuzz-tested"
+text = "Uses linear-time RE2 regexes, bounded domain and identifier parsing, strict full-string matching, and nine Go fuzz targets."
+
+[[example]]
+title = "Validate values directly"
+text = "Call boolean helpers or immutable Checker values without Laravel."
+lang = "go"
+code = '''
+fmt.Println(validation.IsIBAN("BE54 0000 0000 0000"))
+fmt.Println(validation.IsISBN("978-0-000000-00-2"))
+fmt.Println(validation.SemVer().IsValid("1.2.3-rc.1"))
+fmt.Println(validation.HexadecimalColor(6).IsValid("#336699"))
+'''
+
+[[example]]
+title = "Validate a Laravel for Go form"
+text = "Combine IBAN, BIC, country code, and cross-field postal code rules on one form."
+lang = "go"
+code = '''
+type checkoutForm struct {
+	IBAN       string `json:"iban"`
+	BIC        string `json:"bic"`
+	Country    string `json:"country"`
+	PostalCode string `json:"postal_code"`
+}
+
+func (f *checkoutForm) Rules() validation.Rules {
+	return validation.For(f,
+		rule.Field(&f.IBAN, rule.Required, laravelvalidation.IBAN()),
+		rule.Field(&f.BIC, rule.Required, laravelvalidation.BIC()),
+		rule.Field(&f.Country, rule.Required, laravelvalidation.CountryCode()),
+		rule.Field(&f.PostalCode, rule.Required, laravelvalidation.PostalCodeReference("country")),
+	)
+}
+'''
+
+[[example]]
+title = "Localize validation errors"
+text = "Select one of the 11 bundled locales via laravelvalidation.WithContext or laravelvalidation.New."
+lang = "go"
+code = '''
+ctx := laravelvalidation.WithContext(context.Background(), laravelvalidation.WithLocale("de"))
+form := struct {
+	BIC string `json:"bic"`
+}{BIC: "invalid"}
+errs, err := validation.Validate(ctx, &form, rule.Field(&form.BIC, laravelvalidation.BIC()))
+// errs.Messages("bic") == ["Der Wert bic muss einen gültigen Business Identifier Code (BIC) enthalten."]
+'''
