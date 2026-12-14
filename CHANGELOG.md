@@ -4,6 +4,10 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-14
+
+Requires Go 1.27 (`laravelvalidation` requires `go.laravel.com` v0.3.0).
+
 ### Added
 
 - Framework-free core package (`github.com/bowerbird-si/laravel-go-validation`) porting all 42 standalone validation rules from `intervention/validation` v4.7.0 (MIT, commit `ee0d1c3de8c30e685c8ff7fae05ca8d537d828ab`), with immutable `Checker` constructors, `Is*` helpers, `NormalizeISIN`, `RuleNames`, case-insensitive `ByName`, and all 11 upstream locale message catalogs (`ar`, `bn`, `de`, `en`, `es`, `fa`, `fi`, `fr`, `id`, `nl`, `uk`).

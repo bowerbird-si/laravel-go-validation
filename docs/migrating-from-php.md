@@ -101,4 +101,4 @@ Every ability with a deliberate difference is marked `diverged` in `parity.toml`
 - **Domain name bounds and empty input (`rule.domainname`):** Returns `false` on empty input instead of raising a runtime error, rejects inputs over 4,096 bytes and ASCII control bytes before IDNA conversion, and validates ASCII label syntax on every converted label including A-labels (`xn--`).
 - **Coordinate syntax (`rule.longitude`, `rule.latlng`):** Rejects a trailing `)` character and trailing line feeds.
 - **Escaped language-tag delimiters (`rule.languagetag`):** `WithLanguageTagDelimiter` escapes the delimiter literally with `regexp.QuoteMeta` and rejects trailing line feeds.
-- **Full-string regex anchoring:** Go's RE2 `$` anchor matches only the end of the string, so regex-backed rules do not accept a trailing line feed (`\n`).
+- **Full-string regex anchoring:** Go's RE2 `$` anchor matches only the end of the string presented to the regex, so regex-backed rules without input filtering do not accept a trailing line feed (`\n`); `ISRC` strips non-alphanumeric bytes before matching its format regex.

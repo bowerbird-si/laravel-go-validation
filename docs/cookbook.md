@@ -61,7 +61,7 @@ func (f *publicationForm) Rules() validation.Rules {
 }
 ```
 
-**How it works and pitfalls:** `ISBN(13)` strips bytes outside `0-9`, `x`, and `X`, checks for a 13-character `978`/`979` prefix, and verifies the EAN checksum (note that `x`/`X` is treated as `0` in 13-digit checksums). `EAN(13)` requires 13 ASCII digits with no separators.
+**How it works and pitfalls:** `ISBN(13)` strips bytes outside `0-9`, `x`, and `X`, checks for 13 retained characters beginning with `978` or `979`, and verifies the EAN checksum (note that `x`/`X` is treated as `0` in 13-digit checksums). `EAN(13)` requires 13 ASCII digits with no separators.
 
 ## Return localized validation messages
 

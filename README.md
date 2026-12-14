@@ -1,15 +1,13 @@
 # laravel-go-validation
 
 <!-- kit:badges -->
-[![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/laravel-go-validation/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/laravel-go-validation/actions/workflows/ci.yml) [![status: pre-release](https://img.shields.io/badge/status-pre--release-orange?style=flat)](#status-and-licence) [![docs](https://img.shields.io/badge/docs-guide-blue?style=flat&logo=readthedocs)](https://github.com/bowerbird-si/laravel-go-validation/blob/main/docs/index.md) [![PHP parity: full](https://img.shields.io/badge/parity-full%20%C2%B7%20445%20fixtures-brightgreen?style=flat&logo=php)](#php-parity) [![Go 1.27](https://img.shields.io/badge/Go-1.27-blue?style=flat&logo=go)](#compatibility) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue?style=flat)](LICENSE)
+[![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/laravel-go-validation/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/laravel-go-validation/actions/workflows/ci.yml) [![status: alpha](https://img.shields.io/badge/status-alpha-orange?style=flat)](#status-and-licence) [![Go reference](https://img.shields.io/badge/pkg.go.dev-reference-blue?style=flat&logo=go)](https://pkg.go.dev/github.com/bowerbird-si/laravel-go-validation) [![docs](https://img.shields.io/badge/docs-guide-blue?style=flat&logo=readthedocs)](https://oss.bowerbird.si/go-validation/) [![PHP parity: full](https://img.shields.io/badge/parity-full%20%C2%B7%20445%20fixtures-brightgreen?style=flat&logo=php)](#php-parity) [![Go 1.27](https://img.shields.io/badge/Go-1.27-blue?style=flat&logo=go)](#compatibility) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue?style=flat)](LICENSE)
 <!-- /kit:badges -->
 
 Go port of [`intervention/validation`](https://github.com/Intervention/validation): 42 standalone validation rules (IBAN, BIC, ISBN, EAN, GTIN, hex/HSL/HSV colors, SemVer, ULID, postal codes, VIN, JWT, CIDR and more) for Go and Laravel for Go. Community package, not affiliated with Laravel.
 
 It aims to produce the same output as the PHP package on Laravel for Go, and is tested against fixtures
 that PHP itself generates.
-
-**Status:** in development, not released yet.
 
 ## Quick start
 
@@ -65,7 +63,7 @@ Every deliberate difference is recorded as `diverged` in [`parity.toml`](https:/
 - **Domain name bounds and empty input (`rule.domainname`):** Returns `false` on empty input instead of raising a runtime error, rejects inputs over 4,096 bytes and ASCII control bytes before IDNA conversion, and validates ASCII label syntax on every converted label including A-labels (`xn--`).
 - **Coordinate syntax (`rule.longitude`, `rule.latlng`):** Rejects a trailing `)` character and trailing line feeds.
 - **Escaped language-tag delimiters (`rule.languagetag`):** `WithLanguageTagDelimiter` escapes the delimiter literally with `regexp.QuoteMeta` and rejects trailing line feeds.
-- **Full-string regex anchoring:** Go's RE2 `$` anchor matches only the end of the string, so regex-backed rules do not accept a trailing line feed (`\n`).
+- **Full-string regex anchoring:** Go's RE2 `$` anchor matches only the end of the string presented to the regex, so regex-backed rules without input filtering do not accept a trailing line feed (`\n`); `ISRC` strips non-alphanumeric bytes before matching its format regex.
 
 ## Installation and configuration
 
