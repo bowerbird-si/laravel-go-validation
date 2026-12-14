@@ -4,6 +4,7 @@ import (
 	"go/parser"
 	"go/token"
 	"os"
+	"os/exec"
 	"strconv"
 	"strings"
 	"testing"
@@ -34,6 +35,16 @@ func TestCoreDoesNotImportLaravel(t *testing.T) {
 			if path == "go.laravel.com" || strings.HasPrefix(path, "go.laravel.com/") {
 				t.Errorf("%s imports Laravel framework package %q", name, path)
 			}
+		}
+	}
+
+	out, err := exec.Command("go", "list", "-deps", ".").CombinedOutput()
+	if err != nil {
+		t.Fatalf("go list -deps .: %v\n%s", err, out)
+	}
+	for dep := range strings.FieldsSeq(string(out)) {
+		if dep == "go.laravel.com" || strings.HasPrefix(dep, "go.laravel.com/") {
+			t.Errorf("core package transitively depends on Laravel framework package %q", dep)
 		}
 	}
 }

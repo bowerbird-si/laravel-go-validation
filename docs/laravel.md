@@ -26,7 +26,10 @@ rule.Field(&f.IBAN, rule.Required, laravelvalidation.IBAN())
 
 Rules accept `string`, non-nil `*string`, and named `string` types. Non-string values (numbers, booleans, slices, maps, structs), `json.Number`, and types implementing `encoding.TextUnmarshaler` fail validation cleanly.
 
-`laravelvalidation.IBAN()` also accepts typed `iban.IBAN` and `*iban.IBAN` values from [laravel-go-iban](https://oss.bowerbird.si/go-iban/). Non-zero `iban.IBAN` values pass; zero values fail.
+`laravelvalidation.IBAN()` also accepts typed `iban.IBAN` and `*iban.IBAN` values from [laravel-go-iban](https://oss.bowerbird.si/go-iban/). Note the two contracts:
+
+- **On a `string` field:** `IBAN()` strips ASCII spaces only, checks the 111-country length table, rejects other non-alphanumeric characters (such as hyphens or an `IBAN` prefix), and verifies mod-97 (without country-specific BBAN layout checks).
+- **On a typed `iban.IBAN` field:** Laravel's binder parses the incoming text with `laravel-go-iban` (which strips formatting punctuation and verifies country BBAN layout) before `IBAN()` checks `!value.IsZero()`. Bind to a `string` field first if you need to reject original formatting characters on the raw HTTP input.
 
 ## Cross-field postal code validation
 

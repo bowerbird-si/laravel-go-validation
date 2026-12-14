@@ -105,10 +105,19 @@ func checkDataURI(value string, mediaTypes []string, restricted bool) bool {
 	return data != "" && IsBase64(data)
 }
 
+func hasASCIIControl(value string) bool {
+	for i := range len(value) {
+		if value[i] < 0x20 || value[i] == 0x7f {
+			return true
+		}
+	}
+	return false
+}
+
 func isDomainName(value string) bool {
-	// Bound work in the punycode converter even for exceptionally long
-	// labels that would ultimately fail the DNS length check.
-	if len(value) > 4096 || !utf8.ValidString(value) {
+	// Bound work in the punycode converter and reject ASCII controls (including NUL)
+	// before IDNA conversion so downstream hostname consumers never see control bytes.
+	if value == "" || len(value) > 4096 || hasASCIIControl(value) || !utf8.ValidString(value) {
 		return false
 	}
 	ascii, err := domainASCII.ToASCII(value)
@@ -118,14 +127,15 @@ func isDomainName(value string) bool {
 	var last string
 	var aLabel bool
 	for label := range strings.SplitSeq(ascii, ".") {
+		if !domainLabelPattern.MatchString(label) || label[0] == '-' || label[len(label)-1] == '-' {
+			return false
+		}
 		aLabel = strings.HasPrefix(label, "xn--")
 		if aLabel {
 			unicodeLabel, err := domainUnicode.ToUnicode(label)
-			if err != nil || unicodeLabel == "" {
+			if err != nil || unicodeLabel == "" || hasASCIIControl(unicodeLabel) {
 				return false
 			}
-		} else if !domainLabelPattern.MatchString(label) || label[0] == '-' || label[len(label)-1] == '-' {
-			return false
 		}
 		last = label
 	}

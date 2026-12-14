@@ -25,7 +25,7 @@ scorecard_badge = false         # true once an OpenSSF Scorecard report is publi
 
 [[readme.related]]
 package = "laravel-go-iban"
-why = "IBAN registry, BBAN parsing and formatting reused by this module"
+why = "IBAN country registry and mod-97 checksum helpers reused by this module"
 
 [ci]
 services = []                   # postgres, redis, mysql: started by `kit ci` in CI

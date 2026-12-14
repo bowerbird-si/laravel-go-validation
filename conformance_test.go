@@ -1,6 +1,7 @@
 package validation_test
 
 import (
+	"bytes"
 	"encoding/json"
 	"errors"
 	"os"
@@ -229,11 +230,18 @@ func toIntSlice(t *testing.T, raw any) []int {
 	}
 	out := make([]int, len(items))
 	for i, item := range items {
-		n, ok := item.(float64)
-		if !ok {
+		switch n := item.(type) {
+		case json.Number:
+			v, err := strconv.Atoi(n.String())
+			if err != nil {
+				t.Fatalf("expected integer element at %d, got %q: %v", i, n, err)
+			}
+			out[i] = v
+		case float64:
+			out[i] = int(n)
+		default:
 			t.Fatalf("expected numeric element at %d, got %T", i, item)
 		}
-		out[i] = int(n)
 	}
 	return out
 }
@@ -245,12 +253,18 @@ func fixtureValueToString(t *testing.T, v any) string {
 		return ""
 	case string:
 		return x
-	case float64:
-		return strconv.FormatInt(int64(x), 10)
+	case json.Number:
+		return x.String()
 	default:
 		t.Fatalf("unexpected fixture value type %T", v)
 		return ""
 	}
+}
+
+func decodeFixtureJSON(data []byte, dst any) error {
+	dec := json.NewDecoder(bytes.NewReader(data))
+	dec.UseNumber()
+	return dec.Decode(dst)
 }
 
 func runCoreFixtureSuite(t *testing.T, file string) int {
@@ -262,10 +276,10 @@ func runCoreFixtureSuite(t *testing.T, file string) int {
 		case "rule.is_valid":
 			var in ruleValidInput
 			var out ruleValidOutput
-			if err := json.Unmarshal(tc.In, &in); err != nil {
+			if err := decodeFixtureJSON(tc.In, &in); err != nil {
 				t.Fatalf("%s: unmarshal in: %v", tc.ID, err)
 			}
-			if err := json.Unmarshal(tc.Out, &out); err != nil {
+			if err := decodeFixtureJSON(tc.Out, &out); err != nil {
 				t.Fatalf("%s: unmarshal out: %v", tc.ID, err)
 			}
 			if in.Rule == "postalcode" && in.Options != nil {
@@ -342,8 +356,8 @@ func TestConformanceTextCases(t *testing.T) {
 }
 
 func TestConformanceLocaleAndPostal(t *testing.T) {
-	if n := runCoreFixtureSuite(t, "locale-and-postal.json"); n < 60 {
-		t.Fatalf("ran %d locale-and-postal cases, expected at least 60 core cases", n)
+	if n := runCoreFixtureSuite(t, "locale-and-postal.json"); n != 61 {
+		t.Fatalf("ran %d locale-and-postal cases, want 61 core cases (plus 4 reference cases in laravelvalidation)", n)
 	}
 }
 

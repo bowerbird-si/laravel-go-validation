@@ -90,7 +90,7 @@ func RuleNames() []string { return slices.Sorted(maps.Keys(ruleFactories)) }
 func ByName(name string, params ...string) (Checker, error) {
 	factory, ok := ruleFactories[strings.ToLower(name)]
 	if !ok {
-		return Checker{}, fmt.Errorf("%w: %q", ErrUnknownRule, name)
+		return Checker{}, ErrUnknownRule
 	}
 	return factory(params)
 }

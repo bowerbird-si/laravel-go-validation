@@ -6,6 +6,7 @@ import (
 	"strings"
 	"testing"
 
+	iban "github.com/bowerbird-si/laravel-go-iban"
 	core "github.com/bowerbird-si/laravel-go-validation"
 	"github.com/bowerbird-si/laravel-go-validation/laravelvalidation"
 	laravel "go.laravel.com"
@@ -94,4 +95,54 @@ func TestWithContext(t *testing.T) {
 	if want := []string{"Verify product code 1."}; !slices.Equal(errs.Messages("codes.0"), want) {
 		t.Errorf("product code errors = %v, want %v", errs.Messages("codes.0"), want)
 	}
+}
+
+type ibanStringForm struct {
+	IBAN string `json:"iban"`
+}
+
+func (f *ibanStringForm) Rules() validation.Rules {
+	return validation.For(f, rule.Field(&f.IBAN, rule.Required, laravelvalidation.IBAN()))
+}
+
+type ibanTypedForm struct {
+	IBAN iban.IBAN `json:"iban"`
+}
+
+func (f *ibanTypedForm) Rules() validation.Rules {
+	return validation.For(f, rule.Field(&f.IBAN, rule.Required, laravelvalidation.IBAN()))
+}
+
+func TestIBANHTTPBindingStringVsTyped(t *testing.T) {
+	app := laraveltest.New(t, laravel.Options{
+		Routes: laravel.Routes{
+			API: func(route *routing.Router, _ *config.Config) {
+				route.Post("/iban-string", func(r *web.Request) *web.Response {
+					form, err := r.Validate[ibanStringForm]()
+					if err != nil {
+						return web.Fail(err)
+					}
+					return web.JSON(map[string]string{"iban": form.IBAN})
+				})
+				route.Post("/iban-typed", func(r *web.Request) *web.Response {
+					form, err := r.Validate[ibanTypedForm]()
+					if err != nil {
+						return web.Fail(err)
+					}
+					return web.JSON(map[string]string{"iban": form.IBAN.Machine()})
+				})
+			},
+		},
+	})
+
+	// String fields apply the strict character contract: hyphens and prefixes fail.
+	app.PostJSON("/api/iban-string", map[string]string{"iban": "BE54 0000 0000 0000"}).AssertOK()
+	app.PostJSON("/api/iban-string", map[string]string{"iban": "BE54-0000-0000-0000"}).AssertStatus(http.StatusUnprocessableEntity)
+	app.PostJSON("/api/iban-string", map[string]string{"iban": "IBAN BE54000000000000"}).AssertStatus(http.StatusUnprocessableEntity)
+
+	// Typed iban.IBAN fields parse via laravel-go-iban's TextUnmarshaler on bind.
+	app.PostJSON("/api/iban-typed", map[string]string{"iban": "BE54-0000-0000-0000"}).
+		AssertOK().AssertJSONPath("iban", "BE54000000000000")
+	app.PostJSON("/api/iban-typed", map[string]string{"iban": "BE55000000000000"}).
+		AssertStatus(http.StatusUnprocessableEntity)
 }

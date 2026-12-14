@@ -45,10 +45,13 @@ tests = [
 [[ability]]
 id = "rule.iban"
 upstream = "Intervention\\Validation\\Rules\\Iban"
-status = "covered"
+status = "diverged"
 core = true
+reason = "String IBAN validation accepts only ASCII letters, digits, and stripped ASCII spaces (rejecting other punctuation); typed iban.IBAN fields in laravelvalidation are parsed by laravel-go-iban during binding."
 tests = [
   "conformance_test.go::TestConformanceIdentifiers",
+  "validation_test.go::TestRules",
+  "laravelvalidation/package_test.go::TestIBANHTTPBindingStringVsTyped",
   "testdata/conformance/identifiers.json#iban-valid-de-spec",
   "testdata/conformance/identifiers.json#iban-invalid-bad-checksum",
 ]
@@ -200,10 +203,12 @@ tests = [
 [[ability]]
 id = "rule.cidr"
 upstream = "Intervention\\Validation\\Rules\\Cidr"
-status = "covered"
+status = "diverged"
 core = true
+reason = "Requires an unsigned base-10 prefix mask in 0..32 with no leading '+', leading zeros, or surrounding whitespace."
 tests = [
   "conformance_test.go::TestConformanceNetworkAndFormats",
+  "validation_test.go::TestRules",
   "testdata/conformance/network-and-formats.json#cidr-valid-ipv4-0",
   "testdata/conformance/network-and-formats.json#cidr-invalid-ipv6-64-php-limit",
 ]
@@ -211,10 +216,12 @@ tests = [
 [[ability]]
 id = "rule.datauri"
 upstream = "Intervention\\Validation\\Rules\\DataUri (unrestricted and allowed media types)"
-status = "covered"
+status = "diverged"
 core = true
+reason = "Validates the entire ';base64' payload after the comma without stopping at a line feed; non-base64 payloads remain opaque after the header."
 tests = [
   "conformance_test.go::TestConformanceNetworkAndFormats",
+  "validation_test.go::TestRules",
   "testdata/conformance/network-and-formats.json#datauri-valid-minimal",
   "testdata/conformance/network-and-formats.json#datauri-invalid-allowed-mime-mismatch",
 ]
@@ -222,12 +229,15 @@ tests = [
 [[ability]]
 id = "rule.domainname"
 upstream = "Intervention\\Validation\\Rules\\Domainname (IDNA UTS #46)"
-status = "covered"
+status = "diverged"
 core = true
+reason = "Returns false for empty input instead of throwing a runtime error, rejects inputs over 4,096 bytes and ASCII control bytes before IDNA conversion, and checks ASCII label syntax on every label including A-labels."
 tests = [
   "conformance_test.go::TestConformanceNetworkAndFormats",
+  "validation_test.go::TestRules",
   "testdata/conformance/network-and-formats.json#domainname-valid-ascii",
   "testdata/conformance/network-and-formats.json#domainname-invalid-single-label",
+  "testdata/conformance/network-and-formats.json#domainname-invalid-empty",
 ]
 
 [[ability]]
@@ -321,10 +331,12 @@ tests = [
 [[ability]]
 id = "rule.longitude"
 upstream = "Intervention\\Validation\\Rules\\Longitude"
-status = "covered"
+status = "diverged"
 core = true
+reason = "Rejects a trailing ')' character and trailing line feeds."
 tests = [
   "conformance_test.go::TestConformanceColorsAndGeo",
+  "validation_test.go::TestRules",
   "testdata/conformance/colors-and-geo.json#longitude-valid-zero",
   "testdata/conformance/colors-and-geo.json#longitude-invalid-180-gt",
 ]
@@ -332,10 +344,12 @@ tests = [
 [[ability]]
 id = "rule.latlng"
 upstream = "Intervention\\Validation\\Rules\\LatLng"
-status = "covered"
+status = "diverged"
 core = true
+reason = "Rejects a trailing ')' character and trailing line feeds."
 tests = [
   "conformance_test.go::TestConformanceColorsAndGeo",
+  "validation_test.go::TestRules",
   "testdata/conformance/colors-and-geo.json#latlng-valid-spaced",
   "testdata/conformance/colors-and-geo.json#latlng-invalid-lat-oob",
 ]
@@ -466,10 +480,12 @@ tests = [
 [[ability]]
 id = "rule.languagetag"
 upstream = "Intervention\\Validation\\Rules\\LanguageTag (delimiter, script, region, variants, extensions, private use, strict)"
-status = "covered"
+status = "diverged"
 core = true
+reason = "Escapes custom delimiters literally with regexp.QuoteMeta and rejects trailing line feeds."
 tests = [
   "conformance_test.go::TestConformanceLocaleAndPostal",
+  "options_test.go::TestLanguageTagOptions",
   "testdata/conformance/locale-and-postal.json#languagetag-valid-default-lang-only",
   "testdata/conformance/locale-and-postal.json#languagetag-invalid-default-script-disallowed",
 ]
