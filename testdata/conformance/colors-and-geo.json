@@ -1,0 +1,671 @@
+{
+    "generated_by": {
+        "generator": "conformance/php/generate.php",
+        "format_version": 1,
+        "php": "8.5.12",
+        "icu": "72.1",
+        "packages": {
+            "brick/math": "1.0.0",
+            "carbonphp/carbon-doctrine-types": "3.2.1",
+            "doctrine/inflector": "2.1.1",
+            "doctrine/lexer": "3.0.3",
+            "egulias/email-validator": "4.0.5",
+            "illuminate/collections": "v13.46.0",
+            "illuminate/conditionable": "v13.46.0",
+            "illuminate/container": "v13.46.0",
+            "illuminate/contracts": "v13.46.0",
+            "illuminate/filesystem": "v13.46.0",
+            "illuminate/macroable": "v13.46.0",
+            "illuminate/reflection": "v13.46.0",
+            "illuminate/support": "v13.46.0",
+            "illuminate/translation": "v13.46.0",
+            "illuminate/validation": "v13.46.0",
+            "intervention/validation": "4.7.0",
+            "nesbot/carbon": "3.15.2",
+            "psr/clock": "1.0.0",
+            "psr/container": "2.0.2",
+            "psr/simple-cache": "3.0.0",
+            "symfony/clock": "v8.2.0",
+            "symfony/deprecation-contracts": "v3.8.1",
+            "symfony/finder": "v8.2.1",
+            "symfony/http-foundation": "v8.2.1",
+            "symfony/mime": "v8.2.1",
+            "symfony/polyfill-deepclone": "v1.44.1",
+            "symfony/polyfill-intl-idn": "v1.43.0",
+            "symfony/polyfill-intl-normalizer": "v1.43.0",
+            "symfony/polyfill-mbstring": "v1.44.1",
+            "symfony/polyfill-php84": "v1.43.0",
+            "symfony/polyfill-php85": "v1.44.0",
+            "symfony/polyfill-php86": "v1.44.1",
+            "symfony/polyfill-time": "v1.42.0",
+            "symfony/translation": "v8.2.1",
+            "symfony/translation-contracts": "v3.8.1",
+            "voku/portable-ascii": "2.1.1"
+        }
+    },
+    "group": "colors-and-geo",
+    "cases": [
+        {
+            "id": "hexcolor-valid-3-hash",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "hexadecimalcolor",
+                "value": "#abc"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.hexadecimalcolor"
+        },
+        {
+            "id": "hexcolor-valid-4-nohash",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "hexadecimalcolor",
+                "value": "abcd"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.hexadecimalcolor"
+        },
+        {
+            "id": "hexcolor-valid-6-hash",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "hexadecimalcolor",
+                "value": "#a1B2c3"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.hexadecimalcolor"
+        },
+        {
+            "id": "hexcolor-valid-8-hash",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "hexadecimalcolor",
+                "value": "#001122ff"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.hexadecimalcolor"
+        },
+        {
+            "id": "hexcolor-valid-only-6",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "hexadecimalcolor",
+                "value": "#112233",
+                "options": {
+                    "lengths": [
+                        6
+                    ]
+                }
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.hexadecimalcolor"
+        },
+        {
+            "id": "hexcolor-invalid-3-when-only-6",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "hexadecimalcolor",
+                "value": "#123",
+                "options": {
+                    "lengths": [
+                        6
+                    ]
+                }
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.hexadecimalcolor"
+        },
+        {
+            "id": "hexcolor-invalid-length-5",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "hexadecimalcolor",
+                "value": "#12345"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.hexadecimalcolor"
+        },
+        {
+            "id": "hexcolor-invalid-length-7",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "hexadecimalcolor",
+                "value": "#1234567"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.hexadecimalcolor"
+        },
+        {
+            "id": "hexcolor-invalid-double-hash",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "hexadecimalcolor",
+                "value": "##123456"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.hexadecimalcolor"
+        },
+        {
+            "id": "hexcolor-invalid-non-hex",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "hexadecimalcolor",
+                "value": "#12345g"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.hexadecimalcolor"
+        },
+        {
+            "id": "hexcolor-invalid-empty",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "hexadecimalcolor",
+                "value": ""
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.hexadecimalcolor"
+        },
+        {
+            "id": "hslcolor-valid-percent",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "hslcolor",
+                "value": "hsl(20, 100%, 50%)"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.hslcolor"
+        },
+        {
+            "id": "hslcolor-valid-no-percent",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "hslcolor",
+                "value": "hsl(20, 100, 50)"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.hslcolor"
+        },
+        {
+            "id": "hslcolor-valid-compact-upper",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "hslcolor",
+                "value": "HSL(0,0,0)"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.hslcolor"
+        },
+        {
+            "id": "hslcolor-valid-max",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "hslcolor",
+                "value": "hsl(360, 100%, 100%)"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.hslcolor"
+        },
+        {
+            "id": "hslcolor-valid-decimal",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "hslcolor",
+                "value": "hsl(180.5, 50.5%, 25.5%)"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.hslcolor"
+        },
+        {
+            "id": "hslcolor-invalid-h-361",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "hslcolor",
+                "value": "hsl(361, 50%, 50%)"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.hslcolor"
+        },
+        {
+            "id": "hslcolor-invalid-s-101",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "hslcolor",
+                "value": "hsl(100, 101%, 50%)"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.hslcolor"
+        },
+        {
+            "id": "hslcolor-invalid-l-101",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "hslcolor",
+                "value": "hsl(100, 50%, 101%)"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.hslcolor"
+        },
+        {
+            "id": "hslcolor-invalid-negative",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "hslcolor",
+                "value": "hsl(-1, 0%, 0%)"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.hslcolor"
+        },
+        {
+            "id": "hslcolor-invalid-empty",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "hslcolor",
+                "value": ""
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.hslcolor"
+        },
+        {
+            "id": "hsvcolor-valid-hsv",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "hsvcolor",
+                "value": "hsv(20, 100%, 50%)"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.hsvcolor"
+        },
+        {
+            "id": "hsvcolor-valid-hsb",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "hsvcolor",
+                "value": "hsb(360, 100, 100)"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.hsvcolor"
+        },
+        {
+            "id": "hsvcolor-valid-compact-upper",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "hsvcolor",
+                "value": "HSB(0,0%,0%)"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.hsvcolor"
+        },
+        {
+            "id": "hsvcolor-invalid-h-361",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "hsvcolor",
+                "value": "hsv(361, 0%, 0%)"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.hsvcolor"
+        },
+        {
+            "id": "hsvcolor-invalid-v-101",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "hsvcolor",
+                "value": "hsv(0, 0%, 101%)"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.hsvcolor"
+        },
+        {
+            "id": "hsvcolor-invalid-hsl-prefix",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "hsvcolor",
+                "value": "hsl(0, 0%, 0%)"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.hsvcolor"
+        },
+        {
+            "id": "hsvcolor-invalid-empty",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "hsvcolor",
+                "value": ""
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.hsvcolor"
+        },
+        {
+            "id": "latitude-valid-zero",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "latitude",
+                "value": "0"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.latitude"
+        },
+        {
+            "id": "latitude-valid-90",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "latitude",
+                "value": "90"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.latitude"
+        },
+        {
+            "id": "latitude-valid-neg-90-zero",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "latitude",
+                "value": "-90.000"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.latitude"
+        },
+        {
+            "id": "latitude-valid-plus-decimal",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "latitude",
+                "value": "+45.123456"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.latitude"
+        },
+        {
+            "id": "latitude-invalid-90-gt",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "latitude",
+                "value": "90.0001"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.latitude"
+        },
+        {
+            "id": "latitude-invalid-neg-91",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "latitude",
+                "value": "-91"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.latitude"
+        },
+        {
+            "id": "latitude-invalid-alpha",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "latitude",
+                "value": "abc"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.latitude"
+        },
+        {
+            "id": "latitude-invalid-empty",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "latitude",
+                "value": ""
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.latitude"
+        },
+        {
+            "id": "longitude-valid-zero",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "longitude",
+                "value": "0"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.longitude"
+        },
+        {
+            "id": "longitude-valid-180",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "longitude",
+                "value": "180"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.longitude"
+        },
+        {
+            "id": "longitude-valid-neg-180-zero",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "longitude",
+                "value": "-180.00"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.longitude"
+        },
+        {
+            "id": "longitude-valid-plus-decimal",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "longitude",
+                "value": "+123.456789"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.longitude"
+        },
+        {
+            "id": "longitude-invalid-180-gt",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "longitude",
+                "value": "180.0001"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.longitude"
+        },
+        {
+            "id": "longitude-invalid-neg-181",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "longitude",
+                "value": "-181"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.longitude"
+        },
+        {
+            "id": "longitude-invalid-empty",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "longitude",
+                "value": ""
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.longitude"
+        },
+        {
+            "id": "latlng-valid-spaced",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "latlng",
+                "value": "50.8503, 4.3517"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.latlng"
+        },
+        {
+            "id": "latlng-valid-compact",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "latlng",
+                "value": "-90,+180"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.latlng"
+        },
+        {
+            "id": "latlng-valid-zeros",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "latlng",
+                "value": "0, 0"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.latlng"
+        },
+        {
+            "id": "latlng-invalid-lat-oob",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "latlng",
+                "value": "91, 0"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.latlng"
+        },
+        {
+            "id": "latlng-invalid-lng-oob",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "latlng",
+                "value": "0, 180.1"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.latlng"
+        },
+        {
+            "id": "latlng-invalid-two-spaces",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "latlng",
+                "value": "0,  0"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.latlng"
+        },
+        {
+            "id": "latlng-invalid-no-comma",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "latlng",
+                "value": "0 0"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.latlng"
+        },
+        {
+            "id": "latlng-invalid-empty",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "latlng",
+                "value": ""
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.latlng"
+        }
+    ]
+}

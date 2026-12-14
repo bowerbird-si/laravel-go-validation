@@ -1,0 +1,1811 @@
+{
+    "generated_by": {
+        "generator": "conformance/php/generate.php",
+        "format_version": 1,
+        "php": "8.5.12",
+        "icu": "72.1",
+        "packages": {
+            "brick/math": "1.0.0",
+            "carbonphp/carbon-doctrine-types": "3.2.1",
+            "doctrine/inflector": "2.1.1",
+            "doctrine/lexer": "3.0.3",
+            "egulias/email-validator": "4.0.5",
+            "illuminate/collections": "v13.46.0",
+            "illuminate/conditionable": "v13.46.0",
+            "illuminate/container": "v13.46.0",
+            "illuminate/contracts": "v13.46.0",
+            "illuminate/filesystem": "v13.46.0",
+            "illuminate/macroable": "v13.46.0",
+            "illuminate/reflection": "v13.46.0",
+            "illuminate/support": "v13.46.0",
+            "illuminate/translation": "v13.46.0",
+            "illuminate/validation": "v13.46.0",
+            "intervention/validation": "4.7.0",
+            "nesbot/carbon": "3.15.2",
+            "psr/clock": "1.0.0",
+            "psr/container": "2.0.2",
+            "psr/simple-cache": "3.0.0",
+            "symfony/clock": "v8.2.0",
+            "symfony/deprecation-contracts": "v3.8.1",
+            "symfony/finder": "v8.2.1",
+            "symfony/http-foundation": "v8.2.1",
+            "symfony/mime": "v8.2.1",
+            "symfony/polyfill-deepclone": "v1.44.1",
+            "symfony/polyfill-intl-idn": "v1.43.0",
+            "symfony/polyfill-intl-normalizer": "v1.43.0",
+            "symfony/polyfill-mbstring": "v1.44.1",
+            "symfony/polyfill-php84": "v1.43.0",
+            "symfony/polyfill-php85": "v1.44.0",
+            "symfony/polyfill-php86": "v1.44.1",
+            "symfony/polyfill-time": "v1.42.0",
+            "symfony/translation": "v8.2.1",
+            "symfony/translation-contracts": "v3.8.1",
+            "voku/portable-ascii": "2.1.1"
+        }
+    },
+    "group": "identifiers",
+    "cases": [
+        {
+            "id": "sv-valid-standard",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "austrianinsurancenumber",
+                "value": "1237010180"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.austrianinsurancenumber"
+        },
+        {
+            "id": "sv-valid-overflow-month",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "austrianinsurancenumber",
+                "value": "4562151490"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.austrianinsurancenumber"
+        },
+        {
+            "id": "sv-valid-with-space",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "austrianinsurancenumber",
+                "value": "1237 010180"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.austrianinsurancenumber"
+        },
+        {
+            "id": "sv-invalid-starts-zero",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "austrianinsurancenumber",
+                "value": "0123010180"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.austrianinsurancenumber"
+        },
+        {
+            "id": "sv-invalid-bad-checksum",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "austrianinsurancenumber",
+                "value": "1238010180"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.austrianinsurancenumber"
+        },
+        {
+            "id": "sv-invalid-rem-10",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "austrianinsurancenumber",
+                "value": "1000010180"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.austrianinsurancenumber"
+        },
+        {
+            "id": "sv-invalid-day-00",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "austrianinsurancenumber",
+                "value": "1237000180"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.austrianinsurancenumber"
+        },
+        {
+            "id": "sv-invalid-day-32",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "austrianinsurancenumber",
+                "value": "1237320180"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.austrianinsurancenumber"
+        },
+        {
+            "id": "sv-invalid-month-00",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "austrianinsurancenumber",
+                "value": "1237010080"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.austrianinsurancenumber"
+        },
+        {
+            "id": "sv-invalid-month-21",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "austrianinsurancenumber",
+                "value": "1237012180"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.austrianinsurancenumber"
+        },
+        {
+            "id": "sv-invalid-short",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "austrianinsurancenumber",
+                "value": "123701018"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.austrianinsurancenumber"
+        },
+        {
+            "id": "sv-invalid-alpha",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "austrianinsurancenumber",
+                "value": "123A010180"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.austrianinsurancenumber"
+        },
+        {
+            "id": "sv-invalid-empty",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "austrianinsurancenumber",
+                "value": ""
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.austrianinsurancenumber"
+        },
+        {
+            "id": "bic-valid-8",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "bic",
+                "value": "TESTBEBB"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.bic"
+        },
+        {
+            "id": "bic-valid-11",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "bic",
+                "value": "TESTBEBBXXX"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.bic"
+        },
+        {
+            "id": "bic-valid-lowercase",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "bic",
+                "value": "testbebbxxx"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.bic"
+        },
+        {
+            "id": "bic-valid-spaced",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "bic",
+                "value": "TEST BE BB XXX"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.bic"
+        },
+        {
+            "id": "bic-valid-alnum-location",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "bic",
+                "value": "TESTDE2F001"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.bic"
+        },
+        {
+            "id": "bic-invalid-too-short",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "bic",
+                "value": "TESTBEB"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.bic"
+        },
+        {
+            "id": "bic-invalid-length-9",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "bic",
+                "value": "TESTBEBBX"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.bic"
+        },
+        {
+            "id": "bic-invalid-length-10",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "bic",
+                "value": "TESTBEBBXX"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.bic"
+        },
+        {
+            "id": "bic-invalid-digits-in-bank",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "bic",
+                "value": "1234BEBB"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.bic"
+        },
+        {
+            "id": "bic-invalid-digits-in-country",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "bic",
+                "value": "TEST12BB"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.bic"
+        },
+        {
+            "id": "bic-invalid-empty",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "bic",
+                "value": ""
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.bic"
+        },
+        {
+            "id": "iban-valid-de-spec",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "iban",
+                "value": "DE89370400440532013000"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.iban"
+        },
+        {
+            "id": "iban-valid-de-spaced",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "iban",
+                "value": "DE89 3704 0044 0532 0130 00"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.iban"
+        },
+        {
+            "id": "iban-valid-gb-spec",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "iban",
+                "value": "GB82 WEST 1234 5698 7654 32"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.iban"
+        },
+        {
+            "id": "iban-valid-be-spec-lower",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "iban",
+                "value": "be68 5390 0754 7034"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.iban"
+        },
+        {
+            "id": "iban-valid-experimental-ci",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "iban",
+                "value": "CI06000000000000000000000001"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.iban"
+        },
+        {
+            "id": "iban-valid-experimental-km",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "iban",
+                "value": "KM1900000000000000000000001"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.iban"
+        },
+        {
+            "id": "iban-valid-experimental-ma",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "iban",
+                "value": "MA37000000000000000000000001"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.iban"
+        },
+        {
+            "id": "iban-invalid-bad-checksum",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "iban",
+                "value": "DE89370400440532013001"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.iban"
+        },
+        {
+            "id": "iban-invalid-wrong-length",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "iban",
+                "value": "DE8937040044053201300"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.iban"
+        },
+        {
+            "id": "iban-invalid-unknown-country",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "iban",
+                "value": "ZZ89370400440532013000"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.iban"
+        },
+        {
+            "id": "iban-invalid-short",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "iban",
+                "value": "BE68"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.iban"
+        },
+        {
+            "id": "iban-invalid-empty",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "iban",
+                "value": ""
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.iban"
+        },
+        {
+            "id": "luhn-valid-zero",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "luhn",
+                "value": "0"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.luhn"
+        },
+        {
+            "id": "luhn-valid-9-digit",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "luhn",
+                "value": "446667651"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.luhn"
+        },
+        {
+            "id": "luhn-valid-16-digit",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "luhn",
+                "value": "4242424242424242"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.luhn"
+        },
+        {
+            "id": "luhn-valid-int",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "luhn",
+                "value": 446667651
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.luhn"
+        },
+        {
+            "id": "luhn-valid-empty-php-quirk",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "luhn",
+                "value": ""
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.luhn"
+        },
+        {
+            "id": "luhn-invalid-checksum",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "luhn",
+                "value": "4242424242424241"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.luhn"
+        },
+        {
+            "id": "luhn-invalid-alpha",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "luhn",
+                "value": "424242424242424A"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.luhn"
+        },
+        {
+            "id": "luhn-invalid-spaces",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "luhn",
+                "value": "4242 4242 4242 4242"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.luhn"
+        },
+        {
+            "id": "creditcard-valid-16",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "creditcard",
+                "value": "4242424242424242"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.creditcard"
+        },
+        {
+            "id": "creditcard-valid-13",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "creditcard",
+                "value": "4000000000006"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.creditcard"
+        },
+        {
+            "id": "creditcard-valid-19",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "creditcard",
+                "value": "4000000000000000006"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.creditcard"
+        },
+        {
+            "id": "creditcard-invalid-too-short-12",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "creditcard",
+                "value": "400000000008"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.creditcard"
+        },
+        {
+            "id": "creditcard-invalid-too-long-20",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "creditcard",
+                "value": "40000000000000000002"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.creditcard"
+        },
+        {
+            "id": "creditcard-invalid-luhn",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "creditcard",
+                "value": "4242424242424243"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.creditcard"
+        },
+        {
+            "id": "creditcard-invalid-dashes",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "creditcard",
+                "value": "4242-4242-4242-4242"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.creditcard"
+        },
+        {
+            "id": "creditcard-invalid-empty",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "creditcard",
+                "value": ""
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.creditcard"
+        },
+        {
+            "id": "imei-valid-zeros",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "imei",
+                "value": "000000000000000"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.imei"
+        },
+        {
+            "id": "imei-valid-synthetic",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "imei",
+                "value": "111111111111119"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.imei"
+        },
+        {
+            "id": "imei-invalid-14-digits",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "imei",
+                "value": "00000000000000"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.imei"
+        },
+        {
+            "id": "imei-invalid-16-digits",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "imei",
+                "value": "0000000000000000"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.imei"
+        },
+        {
+            "id": "imei-invalid-checksum",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "imei",
+                "value": "111111111111110"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.imei"
+        },
+        {
+            "id": "imei-invalid-alpha",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "imei",
+                "value": "11111111111111A"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.imei"
+        },
+        {
+            "id": "isin-valid-synthetic-1",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "isin",
+                "value": "XX0000000002"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.isin"
+        },
+        {
+            "id": "isin-valid-synthetic-2",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "isin",
+                "value": "US0000000002"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.isin"
+        },
+        {
+            "id": "isin-invalid-checksum",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "isin",
+                "value": "US0000000003"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.isin"
+        },
+        {
+            "id": "isin-invalid-single-x",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "isin",
+                "value": "x"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.isin"
+        },
+        {
+            "id": "isin-normalize-synthetic",
+            "fn": "isin.normalize",
+            "in": {
+                "value": "US0000000002"
+            },
+            "out": {
+                "normalized": "30280000000002"
+            },
+            "ability": "rule.isin"
+        },
+        {
+            "id": "ean-valid-8",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "ean",
+                "value": "96385074"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.ean"
+        },
+        {
+            "id": "ean-valid-13",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "ean",
+                "value": "4006381333931"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.ean"
+        },
+        {
+            "id": "ean-valid-only-8",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "ean",
+                "value": "96385074",
+                "options": {
+                    "lengths": [
+                        8
+                    ]
+                }
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.ean"
+        },
+        {
+            "id": "ean-invalid-13-when-only-8",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "ean",
+                "value": "4006381333931",
+                "options": {
+                    "lengths": [
+                        8
+                    ]
+                }
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.ean"
+        },
+        {
+            "id": "ean-valid-only-13",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "ean",
+                "value": "4006381333931",
+                "options": {
+                    "lengths": [
+                        13
+                    ]
+                }
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.ean"
+        },
+        {
+            "id": "ean-invalid-8-when-only-13",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "ean",
+                "value": "96385074",
+                "options": {
+                    "lengths": [
+                        13
+                    ]
+                }
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.ean"
+        },
+        {
+            "id": "ean-invalid-checksum",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "ean",
+                "value": "4006381333932"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.ean"
+        },
+        {
+            "id": "ean-invalid-alpha",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "ean",
+                "value": "400638133393A"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.ean"
+        },
+        {
+            "id": "ean-invalid-length-12",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "ean",
+                "value": "012345678905"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.ean"
+        },
+        {
+            "id": "ean-invalid-empty",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "ean",
+                "value": ""
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.ean"
+        },
+        {
+            "id": "gtin-valid-8",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "gtin",
+                "value": "96385074"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.gtin"
+        },
+        {
+            "id": "gtin-valid-12",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "gtin",
+                "value": "012345678905"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.gtin"
+        },
+        {
+            "id": "gtin-valid-13",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "gtin",
+                "value": "4006381333931"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.gtin"
+        },
+        {
+            "id": "gtin-valid-14-zero-prefix",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "gtin",
+                "value": "04006381333931"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.gtin"
+        },
+        {
+            "id": "gtin-valid-14-nonzero-prefix-php-behavior",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "gtin",
+                "value": "14006381333931"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.gtin"
+        },
+        {
+            "id": "gtin-valid-only-12",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "gtin",
+                "value": "012345678905",
+                "options": {
+                    "lengths": [
+                        12
+                    ]
+                }
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.gtin"
+        },
+        {
+            "id": "gtin-invalid-13-when-only-12",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "gtin",
+                "value": "4006381333931",
+                "options": {
+                    "lengths": [
+                        12
+                    ]
+                }
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.gtin"
+        },
+        {
+            "id": "gtin-invalid-14-checksum",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "gtin",
+                "value": "04006381333932"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.gtin"
+        },
+        {
+            "id": "gtin-invalid-alpha",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "gtin",
+                "value": "w0012345000058"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.gtin"
+        },
+        {
+            "id": "gtin-invalid-length-10",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "gtin",
+                "value": "0123456789"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.gtin"
+        },
+        {
+            "id": "isbn-valid-10-digits",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "isbn",
+                "value": "0-306-40615-2"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.isbn"
+        },
+        {
+            "id": "isbn-valid-10-x-upper",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "isbn",
+                "value": "0-8044-2957-X"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.isbn"
+        },
+        {
+            "id": "isbn-valid-10-x-lower",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "isbn",
+                "value": "080442957x"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.isbn"
+        },
+        {
+            "id": "isbn-valid-13-978",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "isbn",
+                "value": "978-0-306-40615-7"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.isbn"
+        },
+        {
+            "id": "isbn-valid-13-979",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "isbn",
+                "value": "979-10-90636-07-1"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.isbn"
+        },
+        {
+            "id": "isbn-valid-with-prefix-label",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "isbn",
+                "value": "ISBN 978-0-306-40615-7"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.isbn"
+        },
+        {
+            "id": "isbn-valid-only-10",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "isbn",
+                "value": "0306406152",
+                "options": {
+                    "lengths": [
+                        10
+                    ]
+                }
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.isbn"
+        },
+        {
+            "id": "isbn-invalid-13-when-only-10",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "isbn",
+                "value": "9780306406157",
+                "options": {
+                    "lengths": [
+                        10
+                    ]
+                }
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.isbn"
+        },
+        {
+            "id": "isbn-valid-only-13",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "isbn",
+                "value": "9780306406157",
+                "options": {
+                    "lengths": [
+                        13
+                    ]
+                }
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.isbn"
+        },
+        {
+            "id": "isbn-invalid-10-when-only-13",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "isbn",
+                "value": "0306406152",
+                "options": {
+                    "lengths": [
+                        13
+                    ]
+                }
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.isbn"
+        },
+        {
+            "id": "isbn-invalid-13-bad-prefix",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "isbn",
+                "value": "4006381333931"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.isbn"
+        },
+        {
+            "id": "isbn-invalid-10-bad-checksum",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "isbn",
+                "value": "0306406153"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.isbn"
+        },
+        {
+            "id": "isbn-invalid-13-bad-checksum",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "isbn",
+                "value": "9780306406158"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.isbn"
+        },
+        {
+            "id": "isbn-invalid-empty",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "isbn",
+                "value": ""
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.isbn"
+        },
+        {
+            "id": "issn-valid-numeric",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "issn",
+                "value": "0378-5955"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.issn"
+        },
+        {
+            "id": "issn-valid-check-x-upper",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "issn",
+                "value": "2434-561X"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.issn"
+        },
+        {
+            "id": "issn-valid-check-x-lower",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "issn",
+                "value": "2434-561x"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.issn"
+        },
+        {
+            "id": "issn-invalid-no-hyphen",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "issn",
+                "value": "03785955"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.issn"
+        },
+        {
+            "id": "issn-invalid-checksum",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "issn",
+                "value": "0378-5956"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.issn"
+        },
+        {
+            "id": "issn-invalid-short",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "issn",
+                "value": "037-5955"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.issn"
+        },
+        {
+            "id": "issn-invalid-empty",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "issn",
+                "value": ""
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.issn"
+        },
+        {
+            "id": "isrc-valid-hyphenated",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "isrc",
+                "value": "US-XX1-00-00001"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.isrc"
+        },
+        {
+            "id": "isrc-valid-compact",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "isrc",
+                "value": "USXX10000001"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.isrc"
+        },
+        {
+            "id": "isrc-valid-lowercase",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "isrc",
+                "value": "us-xx1-00-00001"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.isrc"
+        },
+        {
+            "id": "isrc-valid-spaced",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "isrc",
+                "value": "US XX1 00 00001"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.isrc"
+        },
+        {
+            "id": "isrc-invalid-digits-country",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "isrc",
+                "value": "12-XX1-00-00001"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.isrc"
+        },
+        {
+            "id": "isrc-invalid-alpha-designation",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "isrc",
+                "value": "US-XX1-00-0000A"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.isrc"
+        },
+        {
+            "id": "isrc-invalid-short",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "isrc",
+                "value": "US-XX1-00-0001"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.isrc"
+        },
+        {
+            "id": "isrc-invalid-empty",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "isrc",
+                "value": ""
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.isrc"
+        },
+        {
+            "id": "grid-valid-hyphenated",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "grid",
+                "value": "A1-00001-0000000001-I"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.grid"
+        },
+        {
+            "id": "grid-valid-compact",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "grid",
+                "value": "A1000010000000001I"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.grid"
+        },
+        {
+            "id": "grid-valid-prefixed",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "grid",
+                "value": "GRID:A1-ABCDE-1234567890-2"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.grid"
+        },
+        {
+            "id": "grid-valid-lowercase",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "grid",
+                "value": "grid:a1-abcde-1234567890-2"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.grid"
+        },
+        {
+            "id": "grid-invalid-checksum",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "grid",
+                "value": "A1-00001-0000000001-0"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.grid"
+        },
+        {
+            "id": "grid-invalid-prefix-a2",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "grid",
+                "value": "A2-00001-0000000001-I"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.grid"
+        },
+        {
+            "id": "grid-invalid-empty",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "grid",
+                "value": ""
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.grid"
+        },
+        {
+            "id": "vin-valid-format-only",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "vin",
+                "value": "11111111011111111"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.vin"
+        },
+        {
+            "id": "vin-valid-check-digit",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "vin",
+                "value": "11111111111111111",
+                "options": {
+                    "check_digit": true
+                }
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.vin"
+        },
+        {
+            "id": "vin-valid-check-digit-x",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "vin",
+                "value": "11111113X11111111",
+                "options": {
+                    "check_digit": true
+                }
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.vin"
+        },
+        {
+            "id": "vin-invalid-check-digit",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "vin",
+                "value": "11111111011111111",
+                "options": {
+                    "check_digit": true
+                }
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.vin"
+        },
+        {
+            "id": "vin-invalid-contains-i",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "vin",
+                "value": "11111111I11111111"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.vin"
+        },
+        {
+            "id": "vin-invalid-contains-o",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "vin",
+                "value": "11111111O11111111"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.vin"
+        },
+        {
+            "id": "vin-invalid-contains-q",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "vin",
+                "value": "11111111Q11111111"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.vin"
+        },
+        {
+            "id": "vin-invalid-lowercase",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "vin",
+                "value": "11111111a11111111"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.vin"
+        },
+        {
+            "id": "vin-invalid-short",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "vin",
+                "value": "1111111111111111"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.vin"
+        },
+        {
+            "id": "vin-invalid-empty",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "vin",
+                "value": ""
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.vin"
+        },
+        {
+            "id": "ulid-valid-upper",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "ulid",
+                "value": "01ARZ3NDEKTSV4RRFFQ69G5FAV"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.ulid"
+        },
+        {
+            "id": "ulid-valid-lower",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "ulid",
+                "value": "01arz3ndektsv4rrffq69g5fav"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.ulid"
+        },
+        {
+            "id": "ulid-valid-max",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "ulid",
+                "value": "7ZZZZZZZZZZZZZZZZZZZZZZZZZ"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.ulid"
+        },
+        {
+            "id": "ulid-invalid-overflow-8",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "ulid",
+                "value": "8ZZZZZZZZZZZZZZZZZZZZZZZZZ"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.ulid"
+        },
+        {
+            "id": "ulid-invalid-overflow-9",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "ulid",
+                "value": "90000000000000000000000000"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.ulid"
+        },
+        {
+            "id": "ulid-valid-letter-prefix-php-quirk",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "ulid",
+                "value": "A0000000000000000000000000"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.ulid"
+        },
+        {
+            "id": "ulid-invalid-forbidden-letter-l",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "ulid",
+                "value": "01ARZ3LDEKTSV4RRFFQ69G5FAV"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.ulid"
+        },
+        {
+            "id": "ulid-invalid-forbidden-letter-i",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "ulid",
+                "value": "01ARZ3IDEKTSV4RRFFQ69G5FAV"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.ulid"
+        },
+        {
+            "id": "ulid-invalid-forbidden-letter-o",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "ulid",
+                "value": "01ARZ3ODEKTSV4RRFFQ69G5FAV"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.ulid"
+        },
+        {
+            "id": "ulid-invalid-forbidden-letter-u",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "ulid",
+                "value": "01ARZ3UDEKTSV4RRFFQ69G5FAV"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.ulid"
+        },
+        {
+            "id": "ulid-invalid-short",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "ulid",
+                "value": "01ARZ3NDEKTSV4RRFFQ69G5FA"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.ulid"
+        },
+        {
+            "id": "ulid-invalid-long",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "ulid",
+                "value": "01ARZ3NDEKTSV4RRFFQ69G5FAVV"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.ulid"
+        },
+        {
+            "id": "ulid-invalid-empty",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "ulid",
+                "value": ""
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.ulid"
+        }
+    ]
+}

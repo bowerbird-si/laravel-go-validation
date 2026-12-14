@@ -1,0 +1,1048 @@
+{
+    "generated_by": {
+        "generator": "conformance/php/generate.php",
+        "format_version": 1,
+        "php": "8.5.12",
+        "icu": "72.1",
+        "packages": {
+            "brick/math": "1.0.0",
+            "carbonphp/carbon-doctrine-types": "3.2.1",
+            "doctrine/inflector": "2.1.1",
+            "doctrine/lexer": "3.0.3",
+            "egulias/email-validator": "4.0.5",
+            "illuminate/collections": "v13.46.0",
+            "illuminate/conditionable": "v13.46.0",
+            "illuminate/container": "v13.46.0",
+            "illuminate/contracts": "v13.46.0",
+            "illuminate/filesystem": "v13.46.0",
+            "illuminate/macroable": "v13.46.0",
+            "illuminate/reflection": "v13.46.0",
+            "illuminate/support": "v13.46.0",
+            "illuminate/translation": "v13.46.0",
+            "illuminate/validation": "v13.46.0",
+            "intervention/validation": "4.7.0",
+            "nesbot/carbon": "3.15.2",
+            "psr/clock": "1.0.0",
+            "psr/container": "2.0.2",
+            "psr/simple-cache": "3.0.0",
+            "symfony/clock": "v8.2.0",
+            "symfony/deprecation-contracts": "v3.8.1",
+            "symfony/finder": "v8.2.1",
+            "symfony/http-foundation": "v8.2.1",
+            "symfony/mime": "v8.2.1",
+            "symfony/polyfill-deepclone": "v1.44.1",
+            "symfony/polyfill-intl-idn": "v1.43.0",
+            "symfony/polyfill-intl-normalizer": "v1.43.0",
+            "symfony/polyfill-mbstring": "v1.44.1",
+            "symfony/polyfill-php84": "v1.43.0",
+            "symfony/polyfill-php85": "v1.44.0",
+            "symfony/polyfill-php86": "v1.44.1",
+            "symfony/polyfill-time": "v1.42.0",
+            "symfony/translation": "v8.2.1",
+            "symfony/translation-contracts": "v3.8.1",
+            "voku/portable-ascii": "2.1.1"
+        }
+    },
+    "group": "locale-and-postal",
+    "cases": [
+        {
+            "id": "countrycode-valid-alpha2-default",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "countrycode",
+                "value": "BE"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.countrycode"
+        },
+        {
+            "id": "countrycode-invalid-alpha2-lower-strict",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "countrycode",
+                "value": "be"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.countrycode"
+        },
+        {
+            "id": "countrycode-valid-alpha2-lower-nonstrict",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "countrycode",
+                "value": "be",
+                "options": {
+                    "format": "alpha2",
+                    "strict": false
+                }
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.countrycode"
+        },
+        {
+            "id": "countrycode-valid-alpha3",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "countrycode",
+                "value": "BEL",
+                "options": {
+                    "format": "alpha3"
+                }
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.countrycode"
+        },
+        {
+            "id": "countrycode-valid-alpha3-nonstrict",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "countrycode",
+                "value": "bel",
+                "options": {
+                    "format": "alpha3",
+                    "strict": false
+                }
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.countrycode"
+        },
+        {
+            "id": "countrycode-valid-numeric",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "countrycode",
+                "value": "056",
+                "options": {
+                    "format": "numeric"
+                }
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.countrycode"
+        },
+        {
+            "id": "countrycode-invalid-unknown",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "countrycode",
+                "value": "XX"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.countrycode"
+        },
+        {
+            "id": "countrycode-invalid-alpha3-in-alpha2",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "countrycode",
+                "value": "BEL"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.countrycode"
+        },
+        {
+            "id": "countrycode-error-invalid-format",
+            "fn": "rule.construct_error",
+            "in": {
+                "rule": "countrycode",
+                "options": {
+                    "format": "invalid"
+                }
+            },
+            "out": {
+                "error": "InvalidArgumentException",
+                "message": "Invalid format."
+            },
+            "ability": "rule.countrycode"
+        },
+        {
+            "id": "currencycode-valid-alpha-default",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "currencycode",
+                "value": "EUR"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.currencycode"
+        },
+        {
+            "id": "currencycode-invalid-alpha-lower-strict",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "currencycode",
+                "value": "eur"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.currencycode"
+        },
+        {
+            "id": "currencycode-valid-alpha-lower-nonstrict",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "currencycode",
+                "value": "eur",
+                "options": {
+                    "format": "alpha",
+                    "strict": false
+                }
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.currencycode"
+        },
+        {
+            "id": "currencycode-valid-numeric",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "currencycode",
+                "value": "978",
+                "options": {
+                    "format": "numeric"
+                }
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.currencycode"
+        },
+        {
+            "id": "currencycode-invalid-unknown",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "currencycode",
+                "value": "ZZZ"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.currencycode"
+        },
+        {
+            "id": "currencycode-error-invalid-format",
+            "fn": "rule.construct_error",
+            "in": {
+                "rule": "currencycode",
+                "options": {
+                    "format": "iso"
+                }
+            },
+            "out": {
+                "error": "InvalidArgumentException",
+                "message": "Invalid format."
+            },
+            "ability": "rule.currencycode"
+        },
+        {
+            "id": "languagecode-valid-strict",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "languagecode",
+                "value": "nl"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.languagecode"
+        },
+        {
+            "id": "languagecode-invalid-upper-strict",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "languagecode",
+                "value": "NL"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.languagecode"
+        },
+        {
+            "id": "languagecode-valid-upper-nonstrict",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "languagecode",
+                "value": "NL",
+                "options": {
+                    "strict": false
+                }
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.languagecode"
+        },
+        {
+            "id": "languagecode-invalid-unknown",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "languagecode",
+                "value": "xx"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.languagecode"
+        },
+        {
+            "id": "languagecode-invalid-empty",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "languagecode",
+                "value": ""
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.languagecode"
+        },
+        {
+            "id": "languagetag-valid-default-lang-only",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "languagetag",
+                "value": "en"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.languagetag"
+        },
+        {
+            "id": "languagetag-valid-default-lang-region",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "languagetag",
+                "value": "nl-BE"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.languagetag"
+        },
+        {
+            "id": "languagetag-invalid-default-script-disallowed",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "languagetag",
+                "value": "en-Latn-US"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.languagetag"
+        },
+        {
+            "id": "languagetag-valid-all-enabled-script-region",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "languagetag",
+                "value": "zh-Hans-CN",
+                "options": {
+                    "allow_script": true,
+                    "allow_region": true,
+                    "allow_variants": true,
+                    "allow_extensions": true,
+                    "allow_private_use": true
+                }
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.languagetag"
+        },
+        {
+            "id": "languagetag-valid-variants",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "languagetag",
+                "value": "sl-rozaj-biske",
+                "options": {
+                    "allow_variants": true
+                }
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.languagetag"
+        },
+        {
+            "id": "languagetag-valid-variant-4digit",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "languagetag",
+                "value": "de-1996",
+                "options": {
+                    "allow_variants": true
+                }
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.languagetag"
+        },
+        {
+            "id": "languagetag-valid-extensions",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "languagetag",
+                "value": "en-US-u-ca-gregory",
+                "options": {
+                    "allow_extensions": true
+                }
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.languagetag"
+        },
+        {
+            "id": "languagetag-valid-private-use",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "languagetag",
+                "value": "fr-CA-x-example",
+                "options": {
+                    "allow_private_use": true
+                }
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.languagetag"
+        },
+        {
+            "id": "languagetag-valid-underscore-delimiter",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "languagetag",
+                "value": "de_DE",
+                "options": {
+                    "delimiter": "_"
+                }
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.languagetag"
+        },
+        {
+            "id": "languagetag-invalid-strict-case",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "languagetag",
+                "value": "de-de",
+                "options": {
+                    "strict": true
+                }
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.languagetag"
+        },
+        {
+            "id": "languagetag-valid-nonstrict-case",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "languagetag",
+                "value": "DE-de",
+                "options": {
+                    "strict": false
+                }
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.languagetag"
+        },
+        {
+            "id": "languagetag-invalid-region-disallowed",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "languagetag",
+                "value": "de-DE",
+                "options": {
+                    "allow_region": false
+                }
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.languagetag"
+        },
+        {
+            "id": "languagetag-invalid-unknown-region",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "languagetag",
+                "value": "en-XX"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.languagetag"
+        },
+        {
+            "id": "languagetag-invalid-unknown-lang",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "languagetag",
+                "value": "xx-US"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.languagetag"
+        },
+        {
+            "id": "postalcode-valid-de-5",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "postalcode",
+                "value": "12345",
+                "options": {
+                    "countrycodes": [
+                        "DE"
+                    ]
+                }
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.postalcode"
+        },
+        {
+            "id": "postalcode-valid-case-insensitive-cc",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "postalcode",
+                "value": "12345",
+                "options": {
+                    "countrycodes": [
+                        "de"
+                    ]
+                }
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.postalcode"
+        },
+        {
+            "id": "postalcode-valid-be-4",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "postalcode",
+                "value": "1000",
+                "options": {
+                    "countrycodes": [
+                        "BE"
+                    ]
+                }
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.postalcode"
+        },
+        {
+            "id": "postalcode-valid-is-3",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "postalcode",
+                "value": "101",
+                "options": {
+                    "countrycodes": [
+                        "IS"
+                    ]
+                }
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.postalcode"
+        },
+        {
+            "id": "postalcode-valid-cz-3-2",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "postalcode",
+                "value": "110 00",
+                "options": {
+                    "countrycodes": [
+                        "CZ"
+                    ]
+                }
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.postalcode"
+        },
+        {
+            "id": "postalcode-valid-il-7",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "postalcode",
+                "value": "1234567",
+                "options": {
+                    "countrycodes": [
+                        "IL"
+                    ]
+                }
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.postalcode"
+        },
+        {
+            "id": "postalcode-valid-br-hyphen",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "postalcode",
+                "value": "12345-678",
+                "options": {
+                    "countrycodes": [
+                        "BR"
+                    ]
+                }
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.postalcode"
+        },
+        {
+            "id": "postalcode-valid-gg",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "postalcode",
+                "value": "GY1 1AA",
+                "options": {
+                    "countrycodes": [
+                        "GG"
+                    ]
+                }
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.postalcode"
+        },
+        {
+            "id": "postalcode-valid-bn",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "postalcode",
+                "value": "BB1234",
+                "options": {
+                    "countrycodes": [
+                        "BN"
+                    ]
+                }
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.postalcode"
+        },
+        {
+            "id": "postalcode-valid-jp",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "postalcode",
+                "value": "100-0001",
+                "options": {
+                    "countrycodes": [
+                        "JP"
+                    ]
+                }
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.postalcode"
+        },
+        {
+            "id": "postalcode-valid-nl-space",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "postalcode",
+                "value": "1234 AB",
+                "options": {
+                    "countrycodes": [
+                        "NL"
+                    ]
+                }
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.postalcode"
+        },
+        {
+            "id": "postalcode-valid-nl-nospace",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "postalcode",
+                "value": "1234ab",
+                "options": {
+                    "countrycodes": [
+                        "NL"
+                    ]
+                }
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.postalcode"
+        },
+        {
+            "id": "postalcode-valid-mx-4",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "postalcode",
+                "value": "1234",
+                "options": {
+                    "countrycodes": [
+                        "MX"
+                    ]
+                }
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.postalcode"
+        },
+        {
+            "id": "postalcode-valid-mn-6",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "postalcode",
+                "value": "123456",
+                "options": {
+                    "countrycodes": [
+                        "MN"
+                    ]
+                }
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.postalcode"
+        },
+        {
+            "id": "postalcode-valid-pl",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "postalcode",
+                "value": "00-001",
+                "options": {
+                    "countrycodes": [
+                        "PL"
+                    ]
+                }
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.postalcode"
+        },
+        {
+            "id": "postalcode-valid-pt-ext",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "postalcode",
+                "value": "1000-001",
+                "options": {
+                    "countrycodes": [
+                        "PT"
+                    ]
+                }
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.postalcode"
+        },
+        {
+            "id": "postalcode-valid-in-6",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "postalcode",
+                "value": "110001",
+                "options": {
+                    "countrycodes": [
+                        "IN"
+                    ]
+                }
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.postalcode"
+        },
+        {
+            "id": "postalcode-valid-ca",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "postalcode",
+                "value": "A1A 1A1",
+                "options": {
+                    "countrycodes": [
+                        "CA"
+                    ]
+                }
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.postalcode"
+        },
+        {
+            "id": "postalcode-valid-az-6",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "postalcode",
+                "value": "100001",
+                "options": {
+                    "countrycodes": [
+                        "AZ"
+                    ]
+                }
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.postalcode"
+        },
+        {
+            "id": "postalcode-valid-sz",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "postalcode",
+                "value": "H100",
+                "options": {
+                    "countrycodes": [
+                        "SZ"
+                    ]
+                }
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.postalcode"
+        },
+        {
+            "id": "postalcode-valid-tw-5",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "postalcode",
+                "value": "10001",
+                "options": {
+                    "countrycodes": [
+                        "TW"
+                    ]
+                }
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.postalcode"
+        },
+        {
+            "id": "postalcode-valid-gb",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "postalcode",
+                "value": "SW1A 1AA",
+                "options": {
+                    "countrycodes": [
+                        "GB"
+                    ]
+                }
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.postalcode"
+        },
+        {
+            "id": "postalcode-valid-ie",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "postalcode",
+                "value": "D02 AF30",
+                "options": {
+                    "countrycodes": [
+                        "IE"
+                    ]
+                }
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.postalcode"
+        },
+        {
+            "id": "postalcode-valid-multi-country",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "postalcode",
+                "value": "1000",
+                "options": {
+                    "countrycodes": [
+                        "DE",
+                        "BE"
+                    ]
+                }
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.postalcode"
+        },
+        {
+            "id": "postalcode-invalid-empty-countries",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "postalcode",
+                "value": "12345",
+                "options": {
+                    "countrycodes": []
+                }
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.postalcode"
+        },
+        {
+            "id": "postalcode-invalid-unknown-country",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "postalcode",
+                "value": "12345",
+                "options": {
+                    "countrycodes": [
+                        "ZZ"
+                    ]
+                }
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.postalcode"
+        },
+        {
+            "id": "postalcode-invalid-wrong-format",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "postalcode",
+                "value": "1234",
+                "options": {
+                    "countrycodes": [
+                        "DE"
+                    ]
+                }
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.postalcode"
+        },
+        {
+            "id": "postalcode-ref-valid",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "postalcode",
+                "value": "12345",
+                "options": {
+                    "reference": "country"
+                },
+                "data": {
+                    "country": "DE"
+                }
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.postalcode.reference"
+        },
+        {
+            "id": "postalcode-ref-invalid-value",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "postalcode",
+                "value": "1234",
+                "options": {
+                    "reference": "country"
+                },
+                "data": {
+                    "country": "DE"
+                }
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.postalcode.reference"
+        },
+        {
+            "id": "postalcode-ref-missing-field",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "postalcode",
+                "value": "12345",
+                "options": {
+                    "reference": "country"
+                },
+                "data": {
+                    "other": "DE"
+                }
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.postalcode.reference"
+        },
+        {
+            "id": "postalcode-ref-unknown-country",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "postalcode",
+                "value": "12345",
+                "options": {
+                    "reference": "country"
+                },
+                "data": {
+                    "country": "ZZ"
+                }
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.postalcode.reference"
+        }
+    ]
+}

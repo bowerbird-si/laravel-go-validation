@@ -4,6 +4,7 @@ package validation
 
 import (
 	"regexp"
+	"strings"
 
 	"github.com/bowerbird-si/laravel-go-iban"
 )
@@ -45,9 +46,6 @@ func isIBAN(value string) bool {
 }
 
 func isLuhn(value string) bool {
-	if value == "" {
-		return false
-	}
 	sum := 0
 	double := false
 	for i := len(value) - 1; i >= 0; i-- {
@@ -164,6 +162,30 @@ func ISIN() Checker { return Checker{"isin", IsISIN} }
 // PHP equivalent: Intervention\Validation\Rules\Isin::isValid().
 // For example, IsISIN("AA") returns false.
 func IsISIN(value string) bool { return isISIN(value) }
+
+// NormalizeISIN replaces uppercase ASCII letters in all positions except the
+// last byte with their two-digit numeric values (A=10 .. Z=35).
+// PHP equivalent: Intervention\Validation\Rules\Isin::normalize().
+// For example, NormalizeISIN("US0000000002") returns "30280000000002".
+func NormalizeISIN(value string) string {
+	if len(value) <= 1 {
+		return value
+	}
+	var out strings.Builder
+	out.Grow(len(value) + 4)
+	for i := range len(value) - 1 {
+		c := value[i]
+		if isUpperASCII(c) {
+			n := int(c-'A') + 10
+			out.WriteByte(byte('0' + n/10))
+			out.WriteByte(byte('0' + n%10))
+		} else {
+			out.WriteByte(c)
+		}
+	}
+	out.WriteByte(value[len(value)-1])
+	return out.String()
+}
 
 // Luhn constructs a rule for values such as "18".
 // PHP equivalent: Intervention\Validation\Rules\Luhn.

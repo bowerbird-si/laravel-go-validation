@@ -5,37 +5,552 @@ schema = 1
 [upstream]
 package = "intervention/validation"
 version = "4.7.0"
-commit = "ee0d1c3de8c30e685c8ff7fae05ca8d537d828ab"     # the full commit SHA of that release
+commit = "ee0d1c3de8c30e685c8ff7fae05ca8d537d828ab"
 license = "MIT"
 url = "https://github.com/Intervention/validation"
 
-[environment]
-# The normative PHP environment, pinned by digest. Fixtures generated elsewhere are not committed.
-image = "dunglas/frankenphp:1.13.1-php8.4-bookworm@sha256:433c1d21d37e256069cd65fbb475cc0d2f75240e49a20584712bbe155b033814"
-php = "8.4"
-
-[environment.packages]
-"intervention/validation" = "4.7.0"
-
-[regenerate]
-setup = "install-php-extensions @composer >/dev/null"
-command = "conformance/generate.sh"
-outputs = ["conformance/fixtures"]
-
 [fixtures]
-count = 0
-source = "self"
+# The fixtures come from their owner, the Rust port of intervention/validation.
+# `scripts/kit parity sync` copies them into `path`; ability ids are shared.
+count = 445
+source = "github.com/bowerbird-si/laravel-rust-validation@05bd0c1a8a3b7da9ca9b5e8d3e526fa1a58f0bf8:conformance/fixtures"
+path = "testdata/conformance"
 
 [parity]
-level = "partial"
+level = "full"
 verified = 2026-12-14
 
-# One row per upstream ability, all `planned` at first. Mark at least one row core = true.
-# A covered ability names specific tests or cases, for example:
-# tests = ["tests/limit.rs::multibyte_ellipsis", "conformance/cases/str.json#limit-multibyte"]
-# See the php-parity skill.
 [[ability]]
-id = "example"
-upstream = "Replace with the first ability of intervention/validation"
-status = "planned"
+id = "rule.austrianinsurancenumber"
+upstream = "Intervention\\Validation\\Rules\\AustrianInsuranceNumber"
+status = "covered"
+core = false
+tests = [
+  "conformance_test.go::TestConformanceIdentifiers",
+  "testdata/conformance/identifiers.json#sv-valid-standard",
+  "testdata/conformance/identifiers.json#sv-invalid-starts-zero",
+]
+
+[[ability]]
+id = "rule.bic"
+upstream = "Intervention\\Validation\\Rules\\Bic"
+status = "covered"
 core = true
+tests = [
+  "conformance_test.go::TestConformanceIdentifiers",
+  "testdata/conformance/identifiers.json#bic-valid-8",
+  "testdata/conformance/identifiers.json#bic-invalid-too-short",
+]
+
+[[ability]]
+id = "rule.iban"
+upstream = "Intervention\\Validation\\Rules\\Iban"
+status = "covered"
+core = true
+tests = [
+  "conformance_test.go::TestConformanceIdentifiers",
+  "testdata/conformance/identifiers.json#iban-valid-de-spec",
+  "testdata/conformance/identifiers.json#iban-invalid-bad-checksum",
+]
+
+[[ability]]
+id = "rule.luhn"
+upstream = "Intervention\\Validation\\Rules\\Luhn"
+status = "covered"
+core = true
+tests = [
+  "conformance_test.go::TestConformanceIdentifiers",
+  "testdata/conformance/identifiers.json#luhn-valid-zero",
+  "testdata/conformance/identifiers.json#luhn-invalid-checksum",
+]
+
+[[ability]]
+id = "rule.creditcard"
+upstream = "Intervention\\Validation\\Rules\\Creditcard"
+status = "covered"
+core = true
+tests = [
+  "conformance_test.go::TestConformanceIdentifiers",
+  "testdata/conformance/identifiers.json#creditcard-valid-16",
+  "testdata/conformance/identifiers.json#creditcard-invalid-too-short-12",
+]
+
+[[ability]]
+id = "rule.imei"
+upstream = "Intervention\\Validation\\Rules\\Imei"
+status = "covered"
+core = false
+tests = [
+  "conformance_test.go::TestConformanceIdentifiers",
+  "testdata/conformance/identifiers.json#imei-valid-zeros",
+  "testdata/conformance/identifiers.json#imei-invalid-14-digits",
+]
+
+[[ability]]
+id = "rule.isin"
+upstream = "Intervention\\Validation\\Rules\\Isin (including Isin::normalize)"
+status = "covered"
+core = true
+tests = [
+  "conformance_test.go::TestConformanceIdentifiers",
+  "testdata/conformance/identifiers.json#isin-valid-synthetic-1",
+  "testdata/conformance/identifiers.json#isin-invalid-checksum",
+  "testdata/conformance/identifiers.json#isin-normalize-synthetic",
+]
+
+[[ability]]
+id = "rule.ean"
+upstream = "Intervention\\Validation\\Rules\\Ean (default [8, 13] and custom lengths)"
+status = "covered"
+core = true
+tests = [
+  "conformance_test.go::TestConformanceIdentifiers",
+  "testdata/conformance/identifiers.json#ean-valid-8",
+  "testdata/conformance/identifiers.json#ean-invalid-13-when-only-8",
+]
+
+[[ability]]
+id = "rule.gtin"
+upstream = "Intervention\\Validation\\Rules\\Gtin (default [8, 12, 13, 14] and custom lengths)"
+status = "covered"
+core = true
+tests = [
+  "conformance_test.go::TestConformanceIdentifiers",
+  "testdata/conformance/identifiers.json#gtin-valid-8",
+  "testdata/conformance/identifiers.json#gtin-invalid-13-when-only-12",
+]
+
+[[ability]]
+id = "rule.isbn"
+upstream = "Intervention\\Validation\\Rules\\Isbn (default [10, 13] and custom lengths)"
+status = "covered"
+core = true
+tests = [
+  "conformance_test.go::TestConformanceIdentifiers",
+  "testdata/conformance/identifiers.json#isbn-valid-10-digits",
+  "testdata/conformance/identifiers.json#isbn-invalid-13-when-only-10",
+]
+
+[[ability]]
+id = "rule.issn"
+upstream = "Intervention\\Validation\\Rules\\Issn"
+status = "covered"
+core = false
+tests = [
+  "conformance_test.go::TestConformanceIdentifiers",
+  "testdata/conformance/identifiers.json#issn-valid-numeric",
+  "testdata/conformance/identifiers.json#issn-invalid-no-hyphen",
+]
+
+[[ability]]
+id = "rule.isrc"
+upstream = "Intervention\\Validation\\Rules\\Isrc"
+status = "covered"
+core = false
+tests = [
+  "conformance_test.go::TestConformanceIdentifiers",
+  "testdata/conformance/identifiers.json#isrc-valid-hyphenated",
+  "testdata/conformance/identifiers.json#isrc-invalid-digits-country",
+]
+
+[[ability]]
+id = "rule.grid"
+upstream = "Intervention\\Validation\\Rules\\Grid"
+status = "covered"
+core = false
+tests = [
+  "conformance_test.go::TestConformanceIdentifiers",
+  "testdata/conformance/identifiers.json#grid-valid-hyphenated",
+  "testdata/conformance/identifiers.json#grid-invalid-checksum",
+]
+
+[[ability]]
+id = "rule.vin"
+upstream = "Intervention\\Validation\\Rules\\Vin (format-only and North American check digit)"
+status = "covered"
+core = true
+tests = [
+  "conformance_test.go::TestConformanceIdentifiers",
+  "testdata/conformance/identifiers.json#vin-valid-format-only",
+  "testdata/conformance/identifiers.json#vin-invalid-check-digit",
+]
+
+[[ability]]
+id = "rule.ulid"
+upstream = "Intervention\\Validation\\Rules\\Ulid"
+status = "covered"
+core = true
+tests = [
+  "conformance_test.go::TestConformanceIdentifiers",
+  "testdata/conformance/identifiers.json#ulid-valid-upper",
+  "testdata/conformance/identifiers.json#ulid-invalid-overflow-8",
+]
+
+[[ability]]
+id = "rule.base64"
+upstream = "Intervention\\Validation\\Rules\\Base64"
+status = "covered"
+core = true
+tests = [
+  "conformance_test.go::TestConformanceNetworkAndFormats",
+  "testdata/conformance/network-and-formats.json#base64-valid-simple",
+  "testdata/conformance/network-and-formats.json#base64-invalid-unpadded",
+]
+
+[[ability]]
+id = "rule.cidr"
+upstream = "Intervention\\Validation\\Rules\\Cidr"
+status = "covered"
+core = true
+tests = [
+  "conformance_test.go::TestConformanceNetworkAndFormats",
+  "testdata/conformance/network-and-formats.json#cidr-valid-ipv4-0",
+  "testdata/conformance/network-and-formats.json#cidr-invalid-ipv6-64-php-limit",
+]
+
+[[ability]]
+id = "rule.datauri"
+upstream = "Intervention\\Validation\\Rules\\DataUri (unrestricted and allowed media types)"
+status = "covered"
+core = true
+tests = [
+  "conformance_test.go::TestConformanceNetworkAndFormats",
+  "testdata/conformance/network-and-formats.json#datauri-valid-minimal",
+  "testdata/conformance/network-and-formats.json#datauri-invalid-allowed-mime-mismatch",
+]
+
+[[ability]]
+id = "rule.domainname"
+upstream = "Intervention\\Validation\\Rules\\Domainname (IDNA UTS #46)"
+status = "covered"
+core = true
+tests = [
+  "conformance_test.go::TestConformanceNetworkAndFormats",
+  "testdata/conformance/network-and-formats.json#domainname-valid-ascii",
+  "testdata/conformance/network-and-formats.json#domainname-invalid-single-label",
+]
+
+[[ability]]
+id = "rule.htmlclean"
+upstream = "Intervention\\Validation\\Rules\\Htmlclean"
+status = "covered"
+core = true
+tests = [
+  "conformance_test.go::TestConformanceNetworkAndFormats",
+  "testdata/conformance/network-and-formats.json#htmlclean-valid-plain",
+  "testdata/conformance/network-and-formats.json#htmlclean-invalid-strong",
+]
+
+[[ability]]
+id = "rule.jwt"
+upstream = "Intervention\\Validation\\Rules\\Jwt"
+status = "covered"
+core = true
+tests = [
+  "conformance_test.go::TestConformanceNetworkAndFormats",
+  "testdata/conformance/network-and-formats.json#jwt-valid-basic",
+  "testdata/conformance/network-and-formats.json#jwt-invalid-two-segments",
+]
+
+[[ability]]
+id = "rule.mimetype"
+upstream = "Intervention\\Validation\\Rules\\MimeType"
+status = "covered"
+core = true
+tests = [
+  "conformance_test.go::TestConformanceNetworkAndFormats",
+  "testdata/conformance/network-and-formats.json#mimetype-valid-text-plain",
+  "testdata/conformance/network-and-formats.json#mimetype-invalid-unknown-top",
+]
+
+[[ability]]
+id = "rule.semver"
+upstream = "Intervention\\Validation\\Rules\\Semver"
+status = "covered"
+core = true
+tests = [
+  "conformance_test.go::TestConformanceNetworkAndFormats",
+  "testdata/conformance/network-and-formats.json#semver-valid-basic",
+  "testdata/conformance/network-and-formats.json#semver-invalid-leading-v",
+]
+
+[[ability]]
+id = "rule.hexadecimalcolor"
+upstream = "Intervention\\Validation\\Rules\\Hexadecimalcolor (default [3, 4, 6, 8] and custom lengths)"
+status = "covered"
+core = true
+tests = [
+  "conformance_test.go::TestConformanceColorsAndGeo",
+  "testdata/conformance/colors-and-geo.json#hexcolor-valid-3-hash",
+  "testdata/conformance/colors-and-geo.json#hexcolor-invalid-3-when-only-6",
+]
+
+[[ability]]
+id = "rule.hslcolor"
+upstream = "Intervention\\Validation\\Rules\\Hslcolor"
+status = "covered"
+core = false
+tests = [
+  "conformance_test.go::TestConformanceColorsAndGeo",
+  "testdata/conformance/colors-and-geo.json#hslcolor-valid-percent",
+  "testdata/conformance/colors-and-geo.json#hslcolor-invalid-h-361",
+]
+
+[[ability]]
+id = "rule.hsvcolor"
+upstream = "Intervention\\Validation\\Rules\\Hsvcolor"
+status = "covered"
+core = false
+tests = [
+  "conformance_test.go::TestConformanceColorsAndGeo",
+  "testdata/conformance/colors-and-geo.json#hsvcolor-valid-hsv",
+  "testdata/conformance/colors-and-geo.json#hsvcolor-invalid-h-361",
+]
+
+[[ability]]
+id = "rule.latitude"
+upstream = "Intervention\\Validation\\Rules\\Latitude"
+status = "covered"
+core = true
+tests = [
+  "conformance_test.go::TestConformanceColorsAndGeo",
+  "testdata/conformance/colors-and-geo.json#latitude-valid-zero",
+  "testdata/conformance/colors-and-geo.json#latitude-invalid-90-gt",
+]
+
+[[ability]]
+id = "rule.longitude"
+upstream = "Intervention\\Validation\\Rules\\Longitude"
+status = "covered"
+core = true
+tests = [
+  "conformance_test.go::TestConformanceColorsAndGeo",
+  "testdata/conformance/colors-and-geo.json#longitude-valid-zero",
+  "testdata/conformance/colors-and-geo.json#longitude-invalid-180-gt",
+]
+
+[[ability]]
+id = "rule.latlng"
+upstream = "Intervention\\Validation\\Rules\\LatLng"
+status = "covered"
+core = true
+tests = [
+  "conformance_test.go::TestConformanceColorsAndGeo",
+  "testdata/conformance/colors-and-geo.json#latlng-valid-spaced",
+  "testdata/conformance/colors-and-geo.json#latlng-invalid-lat-oob",
+]
+
+[[ability]]
+id = "rule.camelcase"
+upstream = "Intervention\\Validation\\Rules\\Camelcase"
+status = "covered"
+core = false
+tests = [
+  "conformance_test.go::TestConformanceTextCases",
+  "testdata/conformance/text-cases.json#camelcase-valid-lower-camel",
+  "testdata/conformance/text-cases.json#camelcase-invalid-consecutive-upper",
+]
+
+[[ability]]
+id = "rule.kebabcase"
+upstream = "Intervention\\Validation\\Rules\\Kebabcase"
+status = "covered"
+core = false
+tests = [
+  "conformance_test.go::TestConformanceTextCases",
+  "testdata/conformance/text-cases.json#kebabcase-valid-multi",
+  "testdata/conformance/text-cases.json#kebabcase-invalid-upper",
+]
+
+[[ability]]
+id = "rule.lowercase"
+upstream = "Intervention\\Validation\\Rules\\Lowercase"
+status = "covered"
+core = false
+tests = [
+  "conformance_test.go::TestConformanceTextCases",
+  "testdata/conformance/text-cases.json#lowercase-valid-ascii",
+  "testdata/conformance/text-cases.json#lowercase-invalid-ascii-upper",
+]
+
+[[ability]]
+id = "rule.slug"
+upstream = "Intervention\\Validation\\Rules\\Slug"
+status = "covered"
+core = true
+tests = [
+  "conformance_test.go::TestConformanceTextCases",
+  "testdata/conformance/text-cases.json#slug-valid-basic",
+  "testdata/conformance/text-cases.json#slug-invalid-leading-hyphen",
+]
+
+[[ability]]
+id = "rule.snakecase"
+upstream = "Intervention\\Validation\\Rules\\Snakecase"
+status = "covered"
+core = false
+tests = [
+  "conformance_test.go::TestConformanceTextCases",
+  "testdata/conformance/text-cases.json#snakecase-valid-multi",
+  "testdata/conformance/text-cases.json#snakecase-invalid-upper",
+]
+
+[[ability]]
+id = "rule.titlecase"
+upstream = "Intervention\\Validation\\Rules\\Titlecase"
+status = "covered"
+core = false
+tests = [
+  "conformance_test.go::TestConformanceTextCases",
+  "testdata/conformance/text-cases.json#titlecase-valid-basic",
+  "testdata/conformance/text-cases.json#titlecase-invalid-lower-word",
+]
+
+[[ability]]
+id = "rule.uppercase"
+upstream = "Intervention\\Validation\\Rules\\Uppercase"
+status = "covered"
+core = false
+tests = [
+  "conformance_test.go::TestConformanceTextCases",
+  "testdata/conformance/text-cases.json#uppercase-valid-ascii",
+  "testdata/conformance/text-cases.json#uppercase-invalid-lower",
+]
+
+[[ability]]
+id = "rule.username"
+upstream = "Intervention\\Validation\\Rules\\Username"
+status = "covered"
+core = false
+tests = [
+  "conformance_test.go::TestConformanceTextCases",
+  "testdata/conformance/text-cases.json#username-valid-simple",
+  "testdata/conformance/text-cases.json#username-invalid-starts-digit",
+]
+
+[[ability]]
+id = "rule.countrycode"
+upstream = "Intervention\\Validation\\Rules\\CountryCode (alpha2, alpha3, numeric; strict/non-strict)"
+status = "covered"
+core = true
+tests = [
+  "conformance_test.go::TestConformanceLocaleAndPostal",
+  "testdata/conformance/locale-and-postal.json#countrycode-valid-alpha2-default",
+  "testdata/conformance/locale-and-postal.json#countrycode-invalid-alpha2-lower-strict",
+  "testdata/conformance/locale-and-postal.json#countrycode-error-invalid-format",
+]
+
+[[ability]]
+id = "rule.currencycode"
+upstream = "Intervention\\Validation\\Rules\\CurrencyCode (alpha, numeric; strict/non-strict)"
+status = "covered"
+core = true
+tests = [
+  "conformance_test.go::TestConformanceLocaleAndPostal",
+  "testdata/conformance/locale-and-postal.json#currencycode-valid-alpha-default",
+  "testdata/conformance/locale-and-postal.json#currencycode-invalid-alpha-lower-strict",
+  "testdata/conformance/locale-and-postal.json#currencycode-error-invalid-format",
+]
+
+[[ability]]
+id = "rule.languagecode"
+upstream = "Intervention\\Validation\\Rules\\LanguageCode (strict/non-strict)"
+status = "covered"
+core = true
+tests = [
+  "conformance_test.go::TestConformanceLocaleAndPostal",
+  "testdata/conformance/locale-and-postal.json#languagecode-valid-strict",
+  "testdata/conformance/locale-and-postal.json#languagecode-invalid-upper-strict",
+]
+
+[[ability]]
+id = "rule.languagetag"
+upstream = "Intervention\\Validation\\Rules\\LanguageTag (delimiter, script, region, variants, extensions, private use, strict)"
+status = "covered"
+core = true
+tests = [
+  "conformance_test.go::TestConformanceLocaleAndPostal",
+  "testdata/conformance/locale-and-postal.json#languagetag-valid-default-lang-only",
+  "testdata/conformance/locale-and-postal.json#languagetag-invalid-default-script-disallowed",
+]
+
+[[ability]]
+id = "rule.postalcode"
+upstream = "Intervention\\Validation\\Rules\\Postalcode (explicit validation against 103 country codes)"
+status = "covered"
+core = true
+tests = [
+  "conformance_test.go::TestConformanceLocaleAndPostal",
+  "testdata/conformance/locale-and-postal.json#postalcode-valid-de-5",
+  "testdata/conformance/locale-and-postal.json#postalcode-invalid-empty-countries",
+]
+
+[[ability]]
+id = "rule.postalcode.reference"
+upstream = "Intervention\\Validation\\Rules\\Postalcode::reference() (DataAwareRule sibling field lookup)"
+status = "covered"
+core = true
+tests = [
+  "laravelvalidation/conformance_test.go::TestConformancePostalCodeReference",
+  "laravelvalidation/cookbook_test.go::TestCookbookCheckoutAndPublishing",
+  "testdata/conformance/locale-and-postal.json#postalcode-ref-valid",
+  "testdata/conformance/locale-and-postal.json#postalcode-ref-invalid-value",
+  "testdata/conformance/locale-and-postal.json#postalcode-ref-missing-field",
+  "testdata/conformance/locale-and-postal.json#postalcode-ref-unknown-country",
+]
+
+[[ability]]
+id = "provider.register_rules"
+upstream = "ValidationServiceProvider registers all 42 rules by shortname"
+status = "covered"
+core = true
+tests = [
+  "conformance_test.go::TestConformanceProviderAndTranslations",
+  "laravelvalidation/conformance_test.go::TestConformanceProviderAndTranslationsAdapter",
+  "testdata/conformance/provider-and-translations.json#provider-registered-shortnames",
+]
+
+[[ability]]
+id = "provider.string_rule_registration"
+upstream = "ValidationServiceProvider extends Laravel's string Validator with rule shortnames"
+status = "diverged"
+core = false
+reason = "Laravel for Go attaches typed laravelvalidation rules via rule.Field(...) or rule.Each(...) rather than registering global string rule names on a shared validator; use laravelvalidation.ByName for dynamic short-name lookup."
+tests = [
+  "laravelvalidation/conformance_test.go::TestConformanceProviderAndTranslationsAdapter",
+  "laravelvalidation/package_test.go::TestPackageHTTPValidation",
+  "testdata/conformance/provider-and-translations.json#provider-registered-shortnames",
+]
+
+[[ability]]
+id = "translation.messages"
+upstream = "Default English and 10 localized validation messages (ar, bn, de, en, es, fa, fi, fr, id, nl, uk)"
+status = "covered"
+core = true
+tests = [
+  "conformance_test.go::TestConformanceProviderAndTranslations",
+  "laravelvalidation/conformance_test.go::TestConformanceProviderAndTranslationsAdapter",
+  "testdata/conformance/provider-and-translations.json#translations-locales-list",
+  "testdata/conformance/provider-and-translations.json#translations-catalog-ar",
+  "testdata/conformance/provider-and-translations.json#translations-catalog-bn",
+  "testdata/conformance/provider-and-translations.json#translations-catalog-de",
+  "testdata/conformance/provider-and-translations.json#translations-catalog-en",
+  "testdata/conformance/provider-and-translations.json#translations-catalog-es",
+  "testdata/conformance/provider-and-translations.json#translations-catalog-fa",
+  "testdata/conformance/provider-and-translations.json#translations-catalog-fi",
+  "testdata/conformance/provider-and-translations.json#translations-catalog-fr",
+  "testdata/conformance/provider-and-translations.json#translations-catalog-id",
+  "testdata/conformance/provider-and-translations.json#translations-catalog-nl",
+  "testdata/conformance/provider-and-translations.json#translations-catalog-uk",
+]
+
+[[ability]]
+id = "exception.not_existing_rule"
+upstream = "NotExistingRuleException when requesting an unknown rule shortname"
+status = "covered"
+core = false
+tests = [
+  "conformance_test.go::TestConformanceProviderAndTranslations",
+  "laravelvalidation/conformance_test.go::TestConformanceProviderAndTranslationsAdapter",
+  "testdata/conformance/provider-and-translations.json#provider-unknown-rule-throws",
+]

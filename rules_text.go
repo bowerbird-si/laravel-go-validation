@@ -7,6 +7,9 @@ import (
 	"strings"
 	"unicode"
 	"unicode/utf8"
+
+	"golang.org/x/text/cases"
+	"golang.org/x/text/language"
 )
 
 var (
@@ -23,11 +26,27 @@ var (
 const prereleaseIdentifier = `0|[1-9]\d*|\d*[A-Za-z-][0-9A-Za-z-]*`
 
 func isLowercase(value string) bool {
-	return utf8.ValidString(value) && strings.ToLower(value) == value
+	if isASCII(value) {
+		for i := range len(value) {
+			if value[i] >= 'A' && value[i] <= 'Z' {
+				return false
+			}
+		}
+		return true
+	}
+	return utf8.ValidString(value) && cases.Lower(language.Und).String(value) == value
 }
 
 func isUppercase(value string) bool {
-	return utf8.ValidString(value) && strings.ToUpper(value) == value
+	if isASCII(value) {
+		for i := range len(value) {
+			if value[i] >= 'a' && value[i] <= 'z' {
+				return false
+			}
+		}
+		return true
+	}
+	return utf8.ValidString(value) && cases.Upper(language.Und).String(value) == value
 }
 
 func isTitleCase(value string) bool {

@@ -1,0 +1,1367 @@
+{
+    "generated_by": {
+        "generator": "conformance/php/generate.php",
+        "format_version": 1,
+        "php": "8.5.12",
+        "icu": "72.1",
+        "packages": {
+            "brick/math": "1.0.0",
+            "carbonphp/carbon-doctrine-types": "3.2.1",
+            "doctrine/inflector": "2.1.1",
+            "doctrine/lexer": "3.0.3",
+            "egulias/email-validator": "4.0.5",
+            "illuminate/collections": "v13.46.0",
+            "illuminate/conditionable": "v13.46.0",
+            "illuminate/container": "v13.46.0",
+            "illuminate/contracts": "v13.46.0",
+            "illuminate/filesystem": "v13.46.0",
+            "illuminate/macroable": "v13.46.0",
+            "illuminate/reflection": "v13.46.0",
+            "illuminate/support": "v13.46.0",
+            "illuminate/translation": "v13.46.0",
+            "illuminate/validation": "v13.46.0",
+            "intervention/validation": "4.7.0",
+            "nesbot/carbon": "3.15.2",
+            "psr/clock": "1.0.0",
+            "psr/container": "2.0.2",
+            "psr/simple-cache": "3.0.0",
+            "symfony/clock": "v8.2.0",
+            "symfony/deprecation-contracts": "v3.8.1",
+            "symfony/finder": "v8.2.1",
+            "symfony/http-foundation": "v8.2.1",
+            "symfony/mime": "v8.2.1",
+            "symfony/polyfill-deepclone": "v1.44.1",
+            "symfony/polyfill-intl-idn": "v1.43.0",
+            "symfony/polyfill-intl-normalizer": "v1.43.0",
+            "symfony/polyfill-mbstring": "v1.44.1",
+            "symfony/polyfill-php84": "v1.43.0",
+            "symfony/polyfill-php85": "v1.44.0",
+            "symfony/polyfill-php86": "v1.44.1",
+            "symfony/polyfill-time": "v1.42.0",
+            "symfony/translation": "v8.2.1",
+            "symfony/translation-contracts": "v3.8.1",
+            "voku/portable-ascii": "2.1.1"
+        }
+    },
+    "group": "network-and-formats",
+    "cases": [
+        {
+            "id": "base64-valid-simple",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "base64",
+                "value": "Zm9v"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.base64"
+        },
+        {
+            "id": "base64-valid-padded-1",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "base64",
+                "value": "SGVsbG8gd29ybGQ="
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.base64"
+        },
+        {
+            "id": "base64-valid-padded-2",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "base64",
+                "value": "SGVsbG8="
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.base64"
+        },
+        {
+            "id": "base64-valid-empty",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "base64",
+                "value": ""
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.base64"
+        },
+        {
+            "id": "base64-invalid-unpadded",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "base64",
+                "value": "foo"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.base64"
+        },
+        {
+            "id": "base64-invalid-bad-padding",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "base64",
+                "value": "SGVsbG8gd29ybG="
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.base64"
+        },
+        {
+            "id": "base64-invalid-whitespace",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "base64",
+                "value": "Zm9v\n"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.base64"
+        },
+        {
+            "id": "base64-invalid-urlsafe",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "base64",
+                "value": "ab-_"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.base64"
+        },
+        {
+            "id": "cidr-valid-ipv4-0",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "cidr",
+                "value": "0.0.0.0/0"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.cidr"
+        },
+        {
+            "id": "cidr-valid-ipv4-8",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "cidr",
+                "value": "10.0.0.0/8"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.cidr"
+        },
+        {
+            "id": "cidr-valid-ipv4-24",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "cidr",
+                "value": "192.0.2.0/24"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.cidr"
+        },
+        {
+            "id": "cidr-valid-ipv4-32",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "cidr",
+                "value": "198.51.100.1/32"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.cidr"
+        },
+        {
+            "id": "cidr-valid-ipv6-32",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "cidr",
+                "value": "2001:db8::/32"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.cidr"
+        },
+        {
+            "id": "cidr-invalid-ipv6-64-php-limit",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "cidr",
+                "value": "2001:db8::/64"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.cidr"
+        },
+        {
+            "id": "cidr-invalid-no-prefix",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "cidr",
+                "value": "192.0.2.1"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.cidr"
+        },
+        {
+            "id": "cidr-invalid-float-prefix",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "cidr",
+                "value": "192.0.2.1/3.14"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.cidr"
+        },
+        {
+            "id": "cidr-invalid-prefix-33",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "cidr",
+                "value": "192.0.2.1/33"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.cidr"
+        },
+        {
+            "id": "cidr-invalid-prefix-neg",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "cidr",
+                "value": "192.0.2.1/-1"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.cidr"
+        },
+        {
+            "id": "cidr-invalid-leading-zero-prefix",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "cidr",
+                "value": "192.0.2.1/08"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.cidr"
+        },
+        {
+            "id": "cidr-invalid-bad-ip",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "cidr",
+                "value": "999.0.2.1/24"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.cidr"
+        },
+        {
+            "id": "cidr-invalid-extra-slash",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "cidr",
+                "value": "192.0.2.1/24/8"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.cidr"
+        },
+        {
+            "id": "cidr-invalid-empty",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "cidr",
+                "value": ""
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.cidr"
+        },
+        {
+            "id": "datauri-valid-minimal",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "datauri",
+                "value": "data:,"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.datauri"
+        },
+        {
+            "id": "datauri-valid-plain-text",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "datauri",
+                "value": "data:,hello%20world"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.datauri"
+        },
+        {
+            "id": "datauri-valid-base64-no-mime",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "datauri",
+                "value": "data:;base64,Zm9v"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.datauri"
+        },
+        {
+            "id": "datauri-valid-mime-and-params",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "datauri",
+                "value": "data:text/plain;charset=UTF-8;page=21,hello"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.datauri"
+        },
+        {
+            "id": "datauri-valid-vendor-mime-base64",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "datauri",
+                "value": "data:text/vnd-example+xyz;foo=bar;base64,Zm9v"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.datauri"
+        },
+        {
+            "id": "datauri-valid-png-base64",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "datauri",
+                "value": "data:image/png;base64,iVBORw0KGgo="
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.datauri"
+        },
+        {
+            "id": "datauri-valid-allowed-mime-match",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "datauri",
+                "value": "data:image/png;base64,iVBORw0KGgo=",
+                "options": {
+                    "media_types": [
+                        "image/jpeg",
+                        "image/png"
+                    ]
+                }
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.datauri"
+        },
+        {
+            "id": "datauri-invalid-allowed-mime-mismatch",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "datauri",
+                "value": "data:text/plain;base64,Zm9v",
+                "options": {
+                    "media_types": [
+                        "image/jpeg",
+                        "image/png"
+                    ]
+                }
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.datauri"
+        },
+        {
+            "id": "datauri-invalid-allowed-mime-missing",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "datauri",
+                "value": "data:;base64,Zm9v",
+                "options": {
+                    "media_types": [
+                        "image/png"
+                    ]
+                }
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.datauri"
+        },
+        {
+            "id": "datauri-invalid-allowed-mime-empty-list",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "datauri",
+                "value": "data:image/png;base64,iVBORw0KGgo=",
+                "options": {
+                    "media_types": []
+                }
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.datauri"
+        },
+        {
+            "id": "datauri-invalid-bad-base64",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "datauri",
+                "value": "data:;base64,not-valid!"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.datauri"
+        },
+        {
+            "id": "datauri-invalid-empty-base64",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "datauri",
+                "value": "data:;base64,"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.datauri"
+        },
+        {
+            "id": "datauri-invalid-bad-mime",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "datauri",
+                "value": "data:foo/plain,bar"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.datauri"
+        },
+        {
+            "id": "datauri-invalid-no-comma",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "datauri",
+                "value": "data:text/plain"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.datauri"
+        },
+        {
+            "id": "datauri-invalid-no-scheme",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "datauri",
+                "value": "text/plain,hello"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.datauri"
+        },
+        {
+            "id": "domainname-valid-ascii",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "domainname",
+                "value": "example.com"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.domainname"
+        },
+        {
+            "id": "domainname-valid-subdomain",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "domainname",
+                "value": "sub.example.test"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.domainname"
+        },
+        {
+            "id": "domainname-valid-hyphen",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "domainname",
+                "value": "my-host.example.org"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.domainname"
+        },
+        {
+            "id": "domainname-valid-unicode-umlaut",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "domainname",
+                "value": "hüte.example"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.domainname"
+        },
+        {
+            "id": "domainname-valid-unicode-upper",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "domainname",
+                "value": "WWW.HÜTE.EXAMPLE"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.domainname"
+        },
+        {
+            "id": "domainname-valid-eszett",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "domainname",
+                "value": "fußball.example"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.domainname"
+        },
+        {
+            "id": "domainname-valid-punycode",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "domainname",
+                "value": "xn--dmin-moa0i.example"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.domainname"
+        },
+        {
+            "id": "domainname-valid-unicode-tld",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "domainname",
+                "value": "nic.vermögensberater"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.domainname"
+        },
+        {
+            "id": "domainname-valid-emoji",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "domainname",
+                "value": "💩.example"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.domainname"
+        },
+        {
+            "id": "domainname-valid-label-63",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "domainname",
+                "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.example"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.domainname"
+        },
+        {
+            "id": "domainname-valid-numeric-label",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "domainname",
+                "value": "0.example"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.domainname"
+        },
+        {
+            "id": "domainname-invalid-single-label",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "domainname",
+                "value": "example"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.domainname"
+        },
+        {
+            "id": "domainname-invalid-1-char-tld",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "domainname",
+                "value": "example.x"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.domainname"
+        },
+        {
+            "id": "domainname-invalid-trailing-dot",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "domainname",
+                "value": "example.com."
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.domainname"
+        },
+        {
+            "id": "domainname-invalid-numeric-tld",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "domainname",
+                "value": "example.123"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.domainname"
+        },
+        {
+            "id": "domainname-invalid-underscore",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "domainname",
+                "value": "_dmarc.example.com"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.domainname"
+        },
+        {
+            "id": "domainname-invalid-leading-hyphen",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "domainname",
+                "value": "-host.example.com"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.domainname"
+        },
+        {
+            "id": "domainname-invalid-trailing-hyphen",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "domainname",
+                "value": "host-.example.com"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.domainname"
+        },
+        {
+            "id": "domainname-invalid-label-64",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "domainname",
+                "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.example"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.domainname"
+        },
+        {
+            "id": "domainname-invalid-bad-punycode",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "domainname",
+                "value": "xn--ao3ao12-39.example"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.domainname"
+        },
+        {
+            "id": "domainname-invalid-ipv4",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "domainname",
+                "value": "127.0.0.1"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.domainname"
+        },
+        {
+            "id": "domainname-invalid-empty",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "domainname",
+                "value": "",
+                "expect_error": true
+            },
+            "out": {
+                "valid": false,
+                "error": "ValueError"
+            },
+            "ability": "rule.domainname"
+        },
+        {
+            "id": "htmlclean-valid-plain",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "htmlclean",
+                "value": "Plain text 123."
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.htmlclean"
+        },
+        {
+            "id": "htmlclean-valid-math",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "htmlclean",
+                "value": "1 + 2 = 3 and one < two"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.htmlclean"
+        },
+        {
+            "id": "htmlclean-valid-gt",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "htmlclean",
+                "value": ">>>test and two>one"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.htmlclean"
+        },
+        {
+            "id": "htmlclean-valid-quotes",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "htmlclean",
+                "value": "attr=\"test\""
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.htmlclean"
+        },
+        {
+            "id": "htmlclean-valid-empty",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "htmlclean",
+                "value": ""
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.htmlclean"
+        },
+        {
+            "id": "htmlclean-valid-null",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "htmlclean",
+                "value": null
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.htmlclean"
+        },
+        {
+            "id": "htmlclean-invalid-strong",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "htmlclean",
+                "value": "Hello <strong>world</strong>"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.htmlclean"
+        },
+        {
+            "id": "htmlclean-invalid-html-tag",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "htmlclean",
+                "value": "<html>"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.htmlclean"
+        },
+        {
+            "id": "htmlclean-invalid-closing-tag",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "htmlclean",
+                "value": "Test</p>"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.htmlclean"
+        },
+        {
+            "id": "htmlclean-invalid-empty-tag",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "htmlclean",
+                "value": "<>"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.htmlclean"
+        },
+        {
+            "id": "htmlclean-invalid-digit-tag",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "htmlclean",
+                "value": "<0>"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.htmlclean"
+        },
+        {
+            "id": "htmlclean-invalid-unclosed-eof",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "htmlclean",
+                "value": "><"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.htmlclean"
+        },
+        {
+            "id": "htmlclean-invalid-comment",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "htmlclean",
+                "value": "hi <!-- comment --> there"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.htmlclean"
+        },
+        {
+            "id": "htmlclean-invalid-php-tag",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "htmlclean",
+                "value": "<?php echo 1; ?>"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.htmlclean"
+        },
+        {
+            "id": "htmlclean-invalid-self-closing",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "htmlclean",
+                "value": "line<br/>break"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.htmlclean"
+        },
+        {
+            "id": "jwt-valid-basic",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "jwt",
+                "value": "eyJhbGciOiJub25lIn0.eyJzdWIiOiIxMjMifQ.c2ln"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.jwt"
+        },
+        {
+            "id": "jwt-valid-url-chars",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "jwt",
+                "value": "a-_1.b-_2.c-_3"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.jwt"
+        },
+        {
+            "id": "jwt-invalid-two-segments",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "jwt",
+                "value": "header.payload"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.jwt"
+        },
+        {
+            "id": "jwt-invalid-empty-sig",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "jwt",
+                "value": "header.payload."
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.jwt"
+        },
+        {
+            "id": "jwt-invalid-four-segments",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "jwt",
+                "value": "a.b.c.d"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.jwt"
+        },
+        {
+            "id": "jwt-invalid-plus-char",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "jwt",
+                "value": "a+b.c.d"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.jwt"
+        },
+        {
+            "id": "jwt-invalid-slash-char",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "jwt",
+                "value": "a/b.c.d"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.jwt"
+        },
+        {
+            "id": "jwt-invalid-padding",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "jwt",
+                "value": "a==.b.c"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.jwt"
+        },
+        {
+            "id": "jwt-invalid-empty",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "jwt",
+                "value": ""
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.jwt"
+        },
+        {
+            "id": "mimetype-valid-text-plain",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "mimetype",
+                "value": "text/plain"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.mimetype"
+        },
+        {
+            "id": "mimetype-valid-app-json",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "mimetype",
+                "value": "application/json"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.mimetype"
+        },
+        {
+            "id": "mimetype-valid-vnd-plus",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "mimetype",
+                "value": "application/vnd.api+json"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.mimetype"
+        },
+        {
+            "id": "mimetype-valid-uppercase",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "mimetype",
+                "value": "IMAGE/SVG+XML"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.mimetype"
+        },
+        {
+            "id": "mimetype-valid-font",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "mimetype",
+                "value": "font/woff2"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.mimetype"
+        },
+        {
+            "id": "mimetype-valid-model",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "mimetype",
+                "value": "model/gltf+json"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.mimetype"
+        },
+        {
+            "id": "mimetype-valid-example",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "mimetype",
+                "value": "example/test"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.mimetype"
+        },
+        {
+            "id": "mimetype-invalid-unknown-top",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "mimetype",
+                "value": "foo/bar"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.mimetype"
+        },
+        {
+            "id": "mimetype-invalid-no-slash",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "mimetype",
+                "value": "textplain"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.mimetype"
+        },
+        {
+            "id": "mimetype-invalid-empty-sub",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "mimetype",
+                "value": "text/"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.mimetype"
+        },
+        {
+            "id": "mimetype-invalid-params",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "mimetype",
+                "value": "text/plain; charset=utf-8"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.mimetype"
+        },
+        {
+            "id": "mimetype-invalid-empty",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "mimetype",
+                "value": ""
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.mimetype"
+        },
+        {
+            "id": "semver-valid-basic",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "semver",
+                "value": "1.0.0"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.semver"
+        },
+        {
+            "id": "semver-valid-zero",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "semver",
+                "value": "0.0.0"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.semver"
+        },
+        {
+            "id": "semver-valid-prerelease",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "semver",
+                "value": "1.2.3-alpha.1"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.semver"
+        },
+        {
+            "id": "semver-valid-build",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "semver",
+                "value": "1.2.3+build.001"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.semver"
+        },
+        {
+            "id": "semver-valid-prerelease-and-build",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "semver",
+                "value": "1.2.3-0.3.7+exp.sha.5114f85"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.semver"
+        },
+        {
+            "id": "semver-valid-numeric-alpha-prerelease",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "semver",
+                "value": "1.0.0-0a.1"
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.semver"
+        },
+        {
+            "id": "semver-invalid-leading-v",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "semver",
+                "value": "v1.0.0"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.semver"
+        },
+        {
+            "id": "semver-invalid-two-parts",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "semver",
+                "value": "1.0"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.semver"
+        },
+        {
+            "id": "semver-invalid-leading-zero-major",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "semver",
+                "value": "01.0.0"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.semver"
+        },
+        {
+            "id": "semver-invalid-leading-zero-prerelease",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "semver",
+                "value": "1.0.0-01"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.semver"
+        },
+        {
+            "id": "semver-invalid-empty-prerelease",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "semver",
+                "value": "1.0.0-"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.semver"
+        },
+        {
+            "id": "semver-invalid-empty-build",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "semver",
+                "value": "1.0.0+"
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.semver"
+        },
+        {
+            "id": "semver-invalid-empty",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "semver",
+                "value": ""
+            },
+            "out": {
+                "valid": false
+            },
+            "ability": "rule.semver"
+        }
+    ]
+}

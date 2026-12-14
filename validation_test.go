@@ -50,7 +50,7 @@ func TestRules(t *testing.T) {
 		{LatLng(), IsLatLng, nil, []string{"-90, +180", "0,0"}, []string{"90.001, 0", "0, 180.001", "0,  0", "0 ,0", "0, 00)"}},
 		{Longitude(), IsLongitude, nil, []string{"+180.000", "-180", "00"}, []string{"180.001", "181", "0)", "0))", "0."}},
 		{Lowercase(), IsLowercase, nil, []string{"", "ß", "é sample 42"}, []string{"É", "aB", "\xff"}},
-		{Luhn(), IsLuhn, nil, []string{"0", "18"}, []string{"", "19", "١٨", "18\n"}},
+		{Luhn(), IsLuhn, nil, []string{"", "0", "18"}, []string{"19", "١٨", "18\n"}},
 		{MimeType(), IsMimeType, nil, []string{"image/svg+xml", "APPLICATION/vnd.sample+json", "font/woff2"}, []string{"unknown/plain", "text/plain; charset=utf-8", "text/", "teXt/K"}},
 		{PostalCode("BE", "US"), func(v string) bool { return IsPostalCode(v, "BE", "US") }, []string{"BE", "US"}, []string{"0000", "00000"}, []string{"000", "000000", "0000 AA"}},
 		{SemVer(), IsSemVer, nil, []string{"0.0.0", "1.2.3-rc.1+build.007", "999999999999.0.0", "1.2.3-01a"}, []string{"1.2", "01.2.3", "1.2.3-01", "1.2.3+", "1.2.3-K"}},
@@ -58,7 +58,7 @@ func TestRules(t *testing.T) {
 		{SnakeCase(), IsSnakeCase, nil, []string{"sample_value", "été_test"}, []string{"sample__value", "sample_42", "sample_Value"}},
 		{TitleCase(), IsTitleCase, nil, []string{"Sample Value", "Élan 42", "Sample\tvalue"}, []string{"", "Sample value", "Sample  Value", " Sample", "Sample\xff"}},
 		{ULID(), IsULID, nil, []string{strings.Repeat("0", 26), "7" + strings.Repeat("z", 25), "A" + strings.Repeat("0", 25)}, []string{"8" + strings.Repeat("0", 25), "9" + strings.Repeat("0", 25), "I" + strings.Repeat("0", 25), "0", "0" + strings.Repeat("U", 25)}},
-		{Uppercase(), IsUppercase, nil, []string{"", "É SAMPLE 42"}, []string{"é", "ABc", "\xff"}},
+		{Uppercase(), IsUppercase, nil, []string{"", "É SAMPLE 42"}, []string{"é", "ABc", "FUßBALL", "\xff"}},
 		{Username(), IsUsername, nil, []string{"Sample_42-test", "x"}, []string{"0sample", "sample__test", "sample-", "échantillon"}},
 		{VIN(), func(v string) bool { return IsVIN(v) }, nil, []string{strings.Repeat("0", 17), "ZZZZZZZZ0ZZZZZZZZ"}, []string{strings.Repeat("0", 16), "IZZZZZZZ0ZZZZZZZZ", "zzzzzzzz0zzzzzzzz"}},
 	}
