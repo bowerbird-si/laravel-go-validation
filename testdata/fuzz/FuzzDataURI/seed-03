@@ -1,0 +1,2 @@
+go test fuzz v1
+string("data:text/plain;charset=utf-8;base64,AA==")

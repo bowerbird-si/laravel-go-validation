@@ -1,0 +1,2 @@
+go test fuzz v1
+string("xn--ao3ao12-39.example")
