@@ -1,5 +1,5 @@
 tagline = "Go port of intervention/validation: 42 standalone validation rules for Go and Laravel for Go."
-lead = "Validates IBAN, BIC, credit cards, ISBN, EAN, GTIN, VIN, ULID, SemVer, CIDR, domain names, data URIs, colors, coordinates, ISO codes, postal codes, and text casing rules in a framework-free Go core plus a Laravel for Go v0.3.0 adapter with 11 bundled locale catalogs. Verified against 445 PHP-generated fixtures."
+lead = "Validates IBAN, BIC, credit cards, ISBN, EAN, GTIN, VIN, ULID, SemVer, CIDR, domain names, data URIs, colors, coordinates, ISO codes, postal codes, and text casing rules in a framework-free Go core plus a Laravel for Go v0.4.0 adapter with 11 bundled locale catalogs. Verified against 445 PHP-generated fixtures."
 install = "go get github.com/bowerbird-si/laravel-go-validation"
 
 [[feature]]

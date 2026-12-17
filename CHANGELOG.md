@@ -4,6 +4,43 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-17
+
+Requires `go.laravel.com` v0.4.0 (was v0.3.0).
+
+### Changed
+
+- **Breaking:** requires `go.laravel.com` v0.4.0 (was v0.3.0).
+
+### Migration from 0.1
+
+Before, your application's `go.mod` listed:
+
+```go
+require (
+    github.com/bowerbird-si/laravel-go-validation v0.1.0
+    go.laravel.com v0.3.0
+)
+```
+
+Update both dependencies:
+
+```sh
+go get go.laravel.com@v0.4.0 github.com/bowerbird-si/laravel-go-validation@v0.2.0
+go mod tidy
+```
+
+After, your `go.mod` should list:
+
+```go
+require (
+    github.com/bowerbird-si/laravel-go-validation v0.2.0
+    go.laravel.com v0.4.0
+)
+```
+
+No package API changes are needed.
+
 ## [0.1.0] - 2026-12-14
 
 Requires Go 1.27 (`laravelvalidation` requires `go.laravel.com` v0.3.0).
