@@ -41,5 +41,5 @@ Diagnose common validation failures, configuration errors, and localization issu
 ## 32-bit `GOARCH=386` tests fail on `laravelvalidation`
 
 - **Symptom:** Running `GOARCH=386 go test ./...` fails inside `go.laravel.com/pagination`.
-- **Cause:** `go.laravel.com` v0.3.0 has an integer overflow on 32-bit targets in its `pagination` package.
+- **Cause:** `go.laravel.com` v0.7.0 has an integer overflow on 32-bit targets in its `pagination` package.
 - **Fix:** Test the framework-free core on 32-bit targets with `GOARCH=386 go test .`, and run `laravelvalidation` tests on 64-bit targets.

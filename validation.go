@@ -1,7 +1,7 @@
 package validation
 
 // Version is the version of this module, for example "0.1.0".
-const Version = "0.1.0"
+const Version = "0.3.0"
 
 // Rule validates strings. PHP equivalent: Intervention\Validation\Rule.
 // For example, IBAN() implements Rule.

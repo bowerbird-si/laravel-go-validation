@@ -5,7 +5,7 @@ Install `laravel-go-validation`, run standalone checks from the core package, an
 ## Prerequisites
 
 - Go 1.27 or newer
-- Laravel for Go (`go.laravel.com`) v0.3.0 when using the `laravelvalidation` adapter
+- Laravel for Go (`go.laravel.com`) v0.7.0 when using the `laravelvalidation` adapter
 
 ## Install
 
