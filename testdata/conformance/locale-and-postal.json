@@ -386,6 +386,38 @@
             "ability": "rule.languagetag"
         },
         {
+            "id": "languagetag-letter-delimiter-eneappleex",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "languagetag",
+                "value": "eneappleex",
+                "options": {
+                    "delimiter": "e",
+                    "allow_variants": true
+                }
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.languagetag"
+        },
+        {
+            "id": "languagetag-letter-delimiter-eneabcdeez",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "languagetag",
+                "value": "eneabcdeez",
+                "options": {
+                    "delimiter": "e",
+                    "allow_variants": true
+                }
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.languagetag"
+        },
+        {
             "id": "languagetag-valid-variant-4digit",
             "fn": "rule.is_valid",
             "in": {
@@ -438,6 +470,21 @@
                 "value": "de_DE",
                 "options": {
                     "delimiter": "_"
+                }
+            },
+            "out": {
+                "valid": true
+            },
+            "ability": "rule.languagetag"
+        },
+        {
+            "id": "languagetag-valid-letter-delimiter-boundary",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "languagetag",
+                "value": "eneGB",
+                "options": {
+                    "delimiter": "e"
                 }
             },
             "out": {
@@ -1041,6 +1088,26 @@
             },
             "out": {
                 "valid": false
+            },
+            "ability": "rule.postalcode.reference"
+        },
+        {
+            "id": "postalcode-ref-null-sibling",
+            "fn": "rule.is_valid",
+            "in": {
+                "rule": "postalcode",
+                "value": "12345",
+                "options": {
+                    "reference": "country"
+                },
+                "data": {
+                    "country": null
+                },
+                "expect_error": true
+            },
+            "out": {
+                "valid": false,
+                "error": "TypeError"
             },
             "ability": "rule.postalcode.reference"
         }

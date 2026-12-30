@@ -94,6 +94,8 @@ func (f *SettingsForm) Rules() validation.Rules {
 Every ability with a deliberate difference is marked `diverged` in `parity.toml`:
 
 - **Typed rules instead of global string registration (`provider.string_rule_registration`):** Laravel for Go attaches typed `laravelvalidation` rules via `rule.Field(...)` or `rule.Each(...)` instead of registering global string rules on a shared validator. Use `ByName` when you need dynamic lookup by rule short name.
+- **Null sibling fields (`adapter.null_handling`)** — A null country produces a postal validation failure. PHP throws `TypeError`.
+- **Validator binding (`provider.provides_validator`)** — The package registers settings. Laravel for Go supplies the validator.
 - **Typed field inputs (`laravelvalidation`):** Adapter rules accept `string`, `*string`, and named string types (plus typed `iban.IBAN` / `*iban.IBAN` values on `IBAN()`), rejecting JSON numbers, booleans, slices, maps, `json.Number`, and `encoding.TextUnmarshaler` types instead of coercing arbitrary types to strings.
 - **IBAN string vs typed field validation (`rule.iban`):** String IBAN validation strips ASCII spaces only, checks the 111-country length table, accepts only ASCII letters and digits, and verifies the mod-97 checksum (without country-specific BBAN layout checks). Typed `iban.IBAN` fields in `laravelvalidation` are parsed during binding by `laravel-go-iban` before `IBAN()` checks `!value.IsZero()`; bind a `string` field first if you need to reject hyphens or prefixes on the original HTTP text.
 - **CIDR mask syntax (`rule.cidr`):** Requires an unsigned base-10 prefix length in `0..32` with no leading `+`, leading zeros, or surrounding whitespace.
@@ -101,4 +103,4 @@ Every ability with a deliberate difference is marked `diverged` in `parity.toml`
 - **Domain name bounds and empty input (`rule.domainname`):** Returns `false` on empty input instead of raising a runtime error, rejects inputs over 4,096 bytes and ASCII control bytes before IDNA conversion, and validates ASCII label syntax on every converted label including A-labels (`xn--`).
 - **Coordinate syntax (`rule.longitude`, `rule.latlng`):** Rejects a trailing `)` character and trailing line feeds.
 - **Escaped language-tag delimiters (`rule.languagetag`):** `WithLanguageTagDelimiter` escapes the delimiter literally with `regexp.QuoteMeta` and rejects trailing line feeds.
-- **Full-string regex anchoring:** Go's RE2 `$` anchor matches only the end of the string presented to the regex, so regex-backed rules without input filtering do not accept a trailing line feed (`\n`); `ISRC` strips non-alphanumeric bytes before matching its format regex.
+- **Full-string regex anchoring (`rule.strict_line_endings`):** Go's RE2 `$` anchor matches only the end of the string presented to the regex, so regex-backed rules without input filtering do not accept a trailing line feed (`\n`); `ISRC` strips non-alphanumeric bytes before matching its format regex.

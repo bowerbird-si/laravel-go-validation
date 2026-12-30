@@ -12,13 +12,13 @@ url = "https://github.com/Intervention/validation"
 [fixtures]
 # The fixtures come from their owner, the Rust port of intervention/validation.
 # `scripts/kit parity sync` copies them into `path`; ability ids are shared.
-count = 445
-source = "github.com/bowerbird-si/laravel-rust-validation@05bd0c1a8a3b7da9ca9b5e8d3e526fa1a58f0bf8:conformance/fixtures"
+count = 449
+source = "github.com/bowerbird-si/laravel-rust-validation@dd6510987c3ca475b85723a61d0bedb57db2b9c1:conformance/fixtures"
 path = "testdata/conformance"
 
 [parity]
 level = "full"
-verified = 2026-12-14
+verified = 2026-12-30
 
 [[ability]]
 id = "rule.austrianinsurancenumber"
@@ -52,7 +52,7 @@ tests = [
   "conformance_test.go::TestConformanceIdentifiers",
   "validation_test.go::TestRules",
   "laravelvalidation/package_test.go::TestIBANHTTPBindingStringVsTyped",
-  "testdata/conformance/identifiers.json#iban-valid-de-spec",
+  "testdata/conformance/identifiers.json#iban-valid-de-synthetic",
   "testdata/conformance/identifiers.json#iban-invalid-bad-checksum",
 ]
 
@@ -487,6 +487,8 @@ tests = [
   "conformance_test.go::TestConformanceLocaleAndPostal",
   "options_test.go::TestLanguageTagOptions",
   "testdata/conformance/locale-and-postal.json#languagetag-valid-default-lang-only",
+  "testdata/conformance/locale-and-postal.json#languagetag-letter-delimiter-eneappleex",
+  "testdata/conformance/locale-and-postal.json#languagetag-letter-delimiter-eneabcdeez",
   "testdata/conformance/locale-and-postal.json#languagetag-invalid-default-script-disallowed",
 ]
 
@@ -569,4 +571,131 @@ tests = [
   "conformance_test.go::TestConformanceProviderAndTranslations",
   "laravelvalidation/conformance_test.go::TestConformanceProviderAndTranslationsAdapter",
   "testdata/conformance/provider-and-translations.json#provider-unknown-rule-throws",
+]
+
+[[ability]]
+id = "rule.strict_line_endings"
+upstream = "PHP PCRE dollar anchor allows one trailing LF on regex rules"
+status = "diverged"
+core = false
+reason = "RE2 matches the end of the string presented to the regex. ISRC removes non-alphanumeric bytes first."
+tests = ["options_test.go::TestStrictLineEndings"]
+
+[[ability]]
+id = "rule.isin.normalize"
+upstream = "Intervention\\Validation\\Rules\\Isin::normalize()"
+status = "covered"
+core = false
+tests = [
+  "conformance_test.go::TestConformanceIdentifiers",
+]
+
+[[ability]]
+id = "rule.countrycode.invalid_format"
+upstream = "Intervention\\Validation\\Rules\\CountryCode throws InvalidArgumentException for invalid format"
+status = "covered"
+core = false
+tests = [
+  "options_test.go::TestRegistryErrors",
+]
+
+[[ability]]
+id = "rule.currencycode.invalid_format"
+upstream = "Intervention\\Validation\\Rules\\CurrencyCode throws InvalidArgumentException for invalid format"
+status = "covered"
+core = false
+tests = [
+  "options_test.go::TestRegistryErrors",
+]
+
+[[ability]]
+id = "rule.postalcode.countrycode"
+upstream = "Intervention\\Validation\\Rules\\Postalcode::countrycode() static constructor"
+status = "covered"
+core = true
+tests = [
+  "options_test.go::TestByNameOptions",
+]
+
+[[ability]]
+id = "provider.provides_validator"
+upstream = "ValidationServiceProvider::provides() returns ['validator']"
+status = "diverged"
+core = false
+reason = "The package registers validation settings. Laravel for Go supplies the validator and uses typed rules."
+tests = [
+  "laravelvalidation/package_test.go::TestPackageHTTPValidation",
+]
+
+[[ability]]
+id = "adapter.null_handling"
+upstream = "Typed Illuminate rules fail on explicit null without nullable; Postalcode::reference throws TypeError on null sibling"
+status = "diverged"
+core = false
+reason = "A null country sibling produces a postal validation failure. PHP throws TypeError."
+tests = [
+  "laravelvalidation/conformance_test.go::TestConformancePostalCodeReference",
+  "laravelvalidation/rule_test.go::TestFieldTypes",
+  "testdata/conformance/locale-and-postal.json#postalcode-ref-null-sibling",
+]
+
+[[ability]]
+id = "rule.datauri.base64_newlines"
+upstream = "DataUri captures Base64 payload only up to the first LF"
+status = "diverged"
+core = false
+reason = "Validates the entire ';base64' payload after the comma without stopping at a line feed; non-base64 payloads remain opaque after the header."
+tests = [
+  "validation_test.go::TestRules",
+]
+
+[[ability]]
+id = "rule.iban.strict_input"
+upstream = "Iban allows unbounded input, non-alphanumeric characters (coerced to zero), and letters in check-digit positions"
+status = "diverged"
+core = false
+reason = "String IBAN validation accepts only ASCII letters, digits, and stripped ASCII spaces (rejecting other punctuation); typed iban.IBAN fields in laravelvalidation are parsed by laravel-go-iban during binding."
+tests = [
+  "validation_test.go::TestRules",
+]
+
+[[ability]]
+id = "rule.domainname.strict_input"
+upstream = "Domainname throws ValueError on empty input in PHP 8.5 and omits UTS #46 joiner, bidi and control-byte checks"
+status = "diverged"
+core = false
+reason = "Returns false for empty input instead of throwing a runtime error, rejects inputs over 4,096 bytes and ASCII control bytes before IDNA conversion, and checks ASCII label syntax on every label including A-labels."
+tests = [
+  "options_test.go::TestDomainNameLengths",
+  "validation_test.go::TestRules",
+]
+
+[[ability]]
+id = "rule.cidr.canonical_mask"
+upstream = "Cidr accepts signed masks such as +8 and -0 via PHP FILTER_VALIDATE_INT"
+status = "diverged"
+core = false
+reason = "Requires an unsigned base-10 prefix mask in 0..32 with no leading '+', leading zeros, or surrounding whitespace."
+tests = [
+  "validation_test.go::TestRules",
+]
+
+[[ability]]
+id = "rule.languagetag.literal_delimiter"
+upstream = "LanguageTag interpolates delimiter into a PCRE pattern without escaping"
+status = "diverged"
+core = false
+reason = "Escapes custom delimiters literally with regexp.QuoteMeta and rejects trailing line feeds."
+tests = [
+  "options_test.go::TestLanguageTagOptions",
+]
+
+[[ability]]
+id = "rule.longitude.strict_ending"
+upstream = "Longitude and LatLng regex contains a stray optional closing parenthesis"
+status = "diverged"
+core = false
+reason = "Rejects a trailing ')' character and trailing line feeds."
+tests = [
+  "validation_test.go::TestRules",
 ]

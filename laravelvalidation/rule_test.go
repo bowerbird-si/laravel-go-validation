@@ -297,3 +297,46 @@ func assertFailure(t *testing.T, err error, name, message string) {
 		t.Errorf("failure = (%q, %q), want (%q, %q)", failure.Rule, failure.Message, name, message)
 	}
 }
+
+func FuzzSubmittedFields(f *testing.F) {
+	f.Add("true", " ", "de")
+	for _, raw := range []string{`"BE54000000000000"`, `"BE"`, `null`, `true`, `123`, `[]`, `{}`} {
+		f.Add(raw, "0000", "de")
+	}
+	f.Fuzz(func(t *testing.T, raw, postal, locale string) {
+		var input any
+		if json.Unmarshal([]byte(raw), &input) != nil {
+			return
+		}
+		text, isText := input.(string)
+		err := adapter.IBAN().Locale(locale).Validate(t.Context(), validation.Field{Value: input})
+		if isText && core.IsIBAN(text) {
+			if err != nil {
+				t.Fatal(err)
+			}
+		} else {
+			want := core.DefaultMessage("iban")
+			if locale != "" {
+				want = core.Message("iban", locale)
+			}
+			assertFailure(t, err, "iban", want)
+		}
+		typed, parseErr := iban.Parse(text)
+		if got := adapter.IBAN().Validate(t.Context(), validation.Field{Value: &typed}); (got == nil) != (parseErr == nil) {
+			t.Fatal("typed IBAN validation differed from parsing")
+		}
+		form := postalAddress{Country: input, Postal: postal}
+		errs, err := validation.Validate(t.Context(), &form)
+		if err != nil {
+			t.Fatal(err)
+		}
+		messages := errs.Messages("postal")
+		wantValid := strings.TrimSpace(postal) == "" || (isText && core.IsPostalCode(postal, text))
+		if (len(messages) == 0) != wantValid {
+			t.Fatal("postal lookup differed from sibling field")
+		}
+		if len(messages) > 0 && (messages[0] == "" || strings.Contains(messages[0], ":attribute")) {
+			t.Fatal("unrendered failure")
+		}
+	})
+}

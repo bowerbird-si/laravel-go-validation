@@ -91,8 +91,8 @@ func TestConformancePostalCodeReference(t *testing.T) {
 		}
 		ran++
 	}
-	if ran == 0 {
-		t.Fatal("expected at least one rule.postalcode.reference fixture case")
+	if ran != 5 {
+		t.Fatal("expected five rule.postalcode.reference fixture cases")
 	}
 }
 

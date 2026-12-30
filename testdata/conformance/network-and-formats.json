@@ -598,7 +598,7 @@
             "fn": "rule.is_valid",
             "in": {
                 "rule": "domainname",
-                "value": "nic.vermögensberater"
+                "value": "test.ümlauttest"
             },
             "out": {
                 "valid": true

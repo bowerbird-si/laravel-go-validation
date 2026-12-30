@@ -14,7 +14,7 @@ Report security issues privately using GitHub Private Vulnerability Reporting as
 - **Strict end-of-string matching on regex rules:** Regex-backed rules anchor strictly to the string presented to the regex without accepting trailing `\n` (note that `ISRC` strips non-alphanumeric bytes before matching its format regex). `;base64` `DataURI` validates the full base64 payload after the comma.
 - **Scoped UTF-8 and configuration checks:** `DomainName`, `Lowercase`, `Uppercase`, and `TitleCase` reject invalid UTF-8. Zero-value `Checker` and `laravelvalidation.Rule` values always reject input. `ByName`, `NewCountryCode`, and `NewCurrencyCode` return explicit sentinel errors (`ErrUnknownRule`, `ErrInvalidFormat`, `ErrInvalidOption`) without echoing raw inputs. `PostalCode` ignores unknown country codes while checking known ones in the same list, and rejects all inputs when no known country code is supplied.
 - **No secret reflection in errors:** Validation failure messages return only the configured template with `:attribute`, never echoing raw IBANs, card numbers, JWTs, or other submitted values.
-- **Fuzz testing:** Nine native Go fuzz targets (`FuzzHTMLClean`, `FuzzDataURI`, `FuzzDomainName`, `FuzzIBAN`, `FuzzLanguageTag`, `FuzzPostalCode`, `FuzzSemVer`, `FuzzCIDR`, `FuzzAllRules`) run against committed seed corpora in CI.
+- **Fuzz testing:** Eleven native Go fuzz targets (`FuzzHTMLClean`, `FuzzDataURI`, `FuzzDomainName`, `FuzzIBAN`, `FuzzLanguageTag`, `FuzzPostalCode`, `FuzzSemVer`, `FuzzCIDR`, `FuzzAllRules`, `FuzzIdentifierOptions`, `FuzzSubmittedFields`) run against committed seed corpora in CI.
 
 ## What your application must still do
 

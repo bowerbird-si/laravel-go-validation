@@ -356,8 +356,8 @@ func TestConformanceTextCases(t *testing.T) {
 }
 
 func TestConformanceLocaleAndPostal(t *testing.T) {
-	if n := runCoreFixtureSuite(t, "locale-and-postal.json"); n != 61 {
-		t.Fatalf("ran %d locale-and-postal cases, want 61 core cases (plus 4 reference cases in laravelvalidation)", n)
+	if n := runCoreFixtureSuite(t, "locale-and-postal.json"); n != 64 {
+		t.Fatalf("ran %d locale-and-postal cases, want 64 core cases (plus 5 reference cases in laravelvalidation)", n)
 	}
 }
 

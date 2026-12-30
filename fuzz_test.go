@@ -102,3 +102,22 @@ func FuzzAllRules(f *testing.F) {
 		}
 	})
 }
+
+func FuzzIdentifierOptions(f *testing.F) {
+	f.Add("1M8GDM9AXKP042788", 17)
+	f.Add("10000007", 8)
+	f.Add("90000000000000", 14)
+	f.Fuzz(func(t *testing.T, value string, length int) {
+		if IsVIN(value, WithVINCheckDigit(true)) && !IsVIN(value, WithVINCheckDigit(false)) {
+			t.Fatal("check digit broadened VIN acceptance")
+		}
+		for _, check := range []func(string, ...int) bool{IsEAN, IsGTIN} {
+			if check(value, length) != (length == len(value) && check(value, len(value))) {
+				t.Fatal("unexpected length validation")
+			}
+			if check(value, length, len(value)) != check(value, len(value)) {
+				t.Fatal("adding a length changed the matching length")
+			}
+		}
+	})
+}

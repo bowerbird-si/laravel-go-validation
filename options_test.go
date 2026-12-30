@@ -206,3 +206,18 @@ func TestMessages(t *testing.T) {
 		t.Fatal("a caller changed subsequent catalog results")
 	}
 }
+
+func TestStrictLineEndings(t *testing.T) {
+	for _, tc := range []struct {
+		value string
+		valid func(string) bool
+	}{
+		{"ZZZZZZ00", IsBIC},
+		{"1.2.3", IsSemVer},
+		{"en-US", func(s string) bool { return IsLanguageTag(s) }},
+	} {
+		if !tc.valid(tc.value) || tc.valid(tc.value+"\n") {
+			t.Errorf("unexpected line ending handling for %q", tc.value)
+		}
+	}
+}
